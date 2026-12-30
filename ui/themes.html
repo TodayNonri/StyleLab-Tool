@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style Lab · UI 테마</title>
+<link rel="stylesheet" href="../lib/base.css">
+<!-- 같은 화면·같은 부품을 테마 카드(ui/themes/<id>.json)만 바꿔 그리는 페이지.
+     화면 그림은 HTML 흉내가 아니라 '내보낼 PNG'를 게임처럼 9-슬라이스로 늘려 캔버스에 놓은 것 → 여기서 보이는 대로 엔진에 들어간다.
+     ?theme=<id> 한 테마 (화면 + 부품 전체)   ?sheet=1 모든 테마 비교   자동화: await uiThemes.exportPack() / .snap(이름) -->
+<style>
+  body { margin:0; background:#20242b; color:#e9edf2; font-family:system-ui,'Malgun Gothic',sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:14px 18px; background:#171a20; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:17px; margin:0 10px 0 0; } header a { color:#9fb3c8; font-size:13px; }
+  button { font:inherit; font-size:14px; padding:7px 13px; border:0; border-radius:7px; background:#2e353f; color:inherit; cursor:pointer; }
+  button:hover { background:#3b4450; } button:focus-visible { outline:2px solid #ffd23a; outline-offset:2px; }
+  button[aria-pressed=true] { background:#ffd23a; color:#1b1f26; } button:disabled { opacity:.5; cursor:default; }
+  #msg { font-size:13px; color:#ffd98a; }
+  main { padding:18px; } canvas { display:block; width:100%; height:auto; border-radius:8px; }
+  #one > p { font-size:14px; line-height:1.6; margin:12px 2px; color:#c5d0dc; max-width:80ch; }
+  #sheet { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(560px,100%),1fr)); gap:20px 18px; } [hidden] { display:none !important; }
+  #sheet figure { margin:0; cursor:pointer; } #sheet figcaption { font-size:14px; margin-top:7px; } #sheet small { color:#9fb0c2; display:block; margin-top:2px; }
+  #work { position:absolute; left:-9999px; top:0; width:300px; }
+</style>
+</head>
+<body>
+<div id="fx" style="position:absolute;width:0;height:0;overflow:hidden"></div><div id="work"></div>
+<header><h1>UI 테마</h1><span id="list" style="display:contents"></span><button id="bSheet">모두 비교</button><button id="bExport">PNG 묶음 내보내기</button><a href="../index.html">그림 뷰어로</a><span id="msg" role="status"></span></header>
+<main><section id="one"><canvas id="mock" width="2340" height="1080"></canvas><p id="feel"></p><canvas id="parts"></canvas></section><section id="sheet" hidden></section></main>
+<script type="module">
+import { buildParts, renderPart, sliceInfo, background, rasterize, symbol, SCALE as K } from '../lib/uitheme.js';
+import { ICON_IDS, styledIcon } from '../lib/ui-icons.js';
+import { applyStyle, ensureRoleCss, exportBaked, drawSvg, isCrisp } from '../lib/stylelab.js';
+
+const $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
+const get = (u, t = 'json') => fetch(new URL(u, import.meta.url), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r[t](); });
+$('fx').innerHTML = await get('../lib/filters.svg', 'text');
+const defs = document.querySelector('#fx defs'), ids = await get('themes/index.json'), work = $('work');
+const themes = Object.fromEntries(await Promise.all(ids.map(async id => [id, await get(`themes/${id}.json`)])));
+const mascotSvg = await get('../art/cat-barista.svg', 'text'), mascotMeta = await get('../art/cat-barista.json');
+
+// ── 재료 ──
+const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const svgCanvas = async (t, w, h) => drawSvg(await image('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t)), w, h, isCrisp(t));
+function sticker(c, w, color = '#ffffff') { // 그림 둘레에 흰 스티커 테두리
+  const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const g = o.getContext('2d'); for (let a = 0; a < 32; a++) g.drawImage(c, Math.cos(a * Math.PI / 16) * w, Math.sin(a * Math.PI / 16) * w);
+  g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, o.width, o.height); g.globalCompositeOperation = 'source-over'; g.drawImage(c, 0, 0); return o;
+}
+async function loadFonts(T) {
+  for (const u of T.font.css) if (!document.querySelector(`link[href="${u}"]`)) await new Promise(ok => { const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: u, onload: ok, onerror: ok }); document.head.append(l); setTimeout(ok, 6000); });
+  // 한글 웹폰트는 글자 묶음별로 나뉘어 있어서 화면에 쓰는 글자를 모두 알려 줘야 빠짐없이 받는다
+  await Promise.all([[T.font.title, T.font.titleWeight], [T.font.body]].map(([f, w]) => document.fonts.load(`${w || T.font.weight || 400} 40px "${f}"`, WORDS).catch(() => 0)));
+}
+const WORDS = '모험 준비 떠나기 능력치 공격 방어 속도 행운 장비 기술 동료 설정 오늘은 어디로 떠나 볼까요? 강화하기 돌아가기 보물 창고 친구 도감 대회 우편 이벤트 새 소식 Lv.0123456789,/%';
+const styles = {};
+async function kit(id) { // 테마 하나의 모든 PNG
+  const T = themes[id], style = styles[T.art] ||= await get(`../styles/${T.art}.json`), st = { ...style, ...T.icon?.style, line: { ...style.line, ...(T.icon?.line ? { color: T.icon.line } : {}) } }; // icon.style = 그림 스타일 카드 값 덮어쓰기
+  await loadFonts(T);
+  const list = buildParts(T), P = {};
+  for (const p of list) P[p.name] = { ...p, img: await renderPart(T, p), info: sliceInfo(T, p) };
+  const icons = {};
+  for (const k of ICON_IDS) { const t = styledIcon(k, st, work, defs, T.icon?.lineK ?? 1).replace(/viewBox="0 0 132 132"/, 'viewBox="-9 -9 150 150"'), c = await svgCanvas(t, 512, 512); icons[k] = T.icon?.sticker ? sticker(c, T.icon.sticker * 512 / 150) : c; }
+  ensureRoleCss(Object.keys(mascotMeta.palette)); work.innerHTML = mascotSvg; const host = work.querySelector('svg'); applyStyle(host, mascotMeta, st); host.querySelectorAll('[data-layer="bg"], .papertex').forEach(e => e.remove());
+  let cat = await svgCanvas(exportBaked(host, defs), 540, 570); if (T.icon?.sticker) cat = sticker(cat, T.icon.sticker * 1.2); work.innerHTML = '';
+  return { T, list, P, icons, cat, bg: await rasterize(T, background(T), 1560, 720) };
+}
+
+// ── 게임처럼 놓기 ── 좌표는 시안 단위(1560×720)
+const R = v => Math.round(v * K);
+function nine(g, p, x, y, w = p.w, h = p.h) {
+  const i = p.info, im = p.img, [l, t, r, b] = i.shadow, X = R(x) - l, Y = R(y) - t, W = R(w) + l + r, H = R(h) + t + b; g.imageSmoothingEnabled = true;
+  if (!i.slice) { g.drawImage(im, X, Y); return; }
+  if (R(w) < i.min_body[0] || R(h) < i.min_body[1]) console.warn(`${p.name}: ${w}×${h}는 최소 크기보다 작아 모서리가 겹침`);
+  const s = i.slice, sx = [0, s[0], im.width - s[2], im.width], sy = [0, s[1], im.height - s[3], im.height], dx = [0, s[0], W - s[2], W], dy = [0, s[1], H - s[3], H];
+  for (let a = 0; a < 3; a++) for (let c = 0; c < 3; c++) {
+    const sw = sx[c + 1] - sx[c], sh = sy[a + 1] - sy[a], dw = dx[c + 1] - dx[c], dh = dy[a + 1] - dy[a]; if (sw <= 0 || sh <= 0 || dw <= 0 || dh <= 0) continue;
+    const nx = i.mode === 'tile' && c === 1 ? Math.max(1, Math.round(dw / sw)) : 1, ny = i.mode === 'tile' && a === 1 ? Math.max(1, Math.round(dh / sh)) : 1;
+    // 늘릴 때 옆 칸 색이 새어 들지 않게 띠 안쪽만 읽는다
+    const e = v => (v === 1 && i.mode !== 'tile' ? .5 : 0);
+    for (let u = 0; u < nx; u++) for (let v = 0; v < ny; v++) g.drawImage(im, sx[c] + e(c), sy[a] + e(a), sw - e(c) * 2, sh - e(a) * 2, X + dx[c] + Math.round(u * dw / nx), Y + dy[a] + Math.round(v * dh / ny), Math.round((u + 1) * dw / nx) - Math.round(u * dw / nx), Math.round((v + 1) * dh / ny) - Math.round(v * dh / ny));
+  }
+}
+function text(g, T, str, x, y, size, [fill, stroke] = ['#000'], { align = 'center', title = false, k = .2 } = {}) {
+  const fam = title ? T.font.title : T.font.body, wt = (title && T.font.titleWeight) || T.font.weight || 400, z = size * (title ? T.font.titleK || 1 : T.font.bodyK || 1) * K; g.font = `${wt} ${T.px ? Math.round(z / 11) * 11 || 11 : z}px "${fam}", "Malgun Gothic"`; g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (stroke) { g.strokeStyle = stroke; g.lineWidth = z * k; g.strokeText(str, R(x), R(y) + z * .05); g.strokeText(str, R(x), R(y)); } g.fillStyle = fill; g.fillText(str, R(x), R(y));
+}
+const pic = (g, c, x, y, w, h = w) => { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(c, R(x), R(y), R(w), R(h)); };
+async function tinted(T, k, size, color) { return rasterize(T, symbol(T, k, size, color), size, size); }
+
+async function drawMock(cv, A) {
+  const { T, P, icons, cat, bg } = A, g = cv.getContext('2d'), X = T.text, C = T.colors, lip = T.base.lip ?? 5, light = T.darkChip ? ['#ffffff'] : X.title;
+  g.clearRect(0, 0, cv.width, cv.height); g.drawImage(bg, 0, 0);
+  // 위: 제목과 재화
+  const tx = T.glassCard ? 112 : 70; /* 비치는 재질은 뒤로 버튼과 겹치지 않게 */ nine(g, P.title_plate, tx, 26, 306 - tx, 56); text(g, T, '모험 준비', T.glassCard ? 209 : 196, 54, 30, X.title, { title: true }); nine(g, P.btn_back, 34, 20); g.drawImage(await tinted(T, 'back', 40, '#ffffff'), R(47), R(34));
+  for (const [i, [k, v]] of [['energy', '84/120'], ['coin', '12,840'], ['gem', '2,350']].entries()) { const x = 868 + i * 204; nine(g, P.chip_currency, x, 33, 176, 44); text(g, T, v, x + 90, 55, 24, light); pic(g, icons[k], x - 26, 22, 66); nine(g, P.btn_plus, x + 146, 37); }
+  nine(g, P.btn_free_neutral, 1476, 22, 64, 68); g.drawImage(await tinted(T, 'menu', 36, X.neutral[0]), R(1490), R(36 - lip / 2));
+  // 왼쪽: 능력치 패널
+  nine(g, P.panel_head, 36, 118, 420, 400); text(g, T, '능력치', 246, T.head === 'sign' ? 138 : 150, 32, X.head, { title: true });
+  for (const [i, [n, v, c]] of [['공격', .82, 'danger'], ['방어', .61, 'sky'], ['속도', .74, 'good'], ['행운', .38, 'gold']].entries()) { const y = 206 + i * 44; text(g, T, n, 64, y + 14, 24, [X.body], { align: 'left' }); nine(g, P.bar_m_track, 134, y, 226, 28); nine(g, P[`bar_m_fill_${c}`], 134, y, 226 * v, 28); text(g, T, String(Math.round(v * 100)), 426, y + 14, 24, [X.body], { align: 'right' }); }
+  for (const [i, [s, k]] of [['legend', 'sword'], ['rare', 'shield'], ['epic', 'potion'], ['empty', null]].entries()) { const x = 60 + i * 94; nine(g, P[`slot_${s}`], x, 398, 84, 84); if (k) pic(g, icons[k], x + 8, 406, 68); if (!i) nine(g, P.slot_select, x, 398, 84, 84); }
+  for (const [i, t] of ['장비', '기술', '동료'].entries()) { nine(g, P[i ? 'tab_off' : 'tab_on'], 36 + i * 144, 540, 134, 60); text(g, T, t, 103 + i * 144, 570 - lip / 2, 26, i ? X.neutral : X.button); }
+  nine(g, P.toggle_on, 36, 632); nine(g, P.toggle_off, 140, 632); nine(g, P.check_on, 246, 632); nine(g, P.btn_s_neutral, 312, 618, 148, 76); text(g, T, '설정', 386, 656 - lip / 2, 26, X.neutral);
+  // 가운데: 캐릭터와 말풍선
+  g.fillStyle = C.deep + '38'; g.beginPath(); g.ellipse(R(680), R(548), R(120), R(16), 0, 0, 7); g.fill(); g.imageSmoothingEnabled = !T.px; g.drawImage(cat, R(500), R(186));
+  nine(g, P.bubble_left, 798, 128, 232, 100); text(g, T, '오늘은 어디로', 914, 162, 24, [T.roles?.bubble?.color ? C.line : X.body]); text(g, T, '떠나 볼까요?', 914, 194, 24, [T.roles?.bubble?.color ? C.line : X.body]);
+  nine(g, P.tag_primary, 520, 140, 92, 40); text(g, T, 'Lv.24', 566, 160, 22, X.button, { k: .16 });
+  nine(g, P.btn_m_accent, 496, 598, 262, 96); text(g, T, '강화하기', 627, 646 - lip / 2, 34, X.accent, { title: true }); nine(g, P.btn_m_neutral, 778, 598, 252, 96); text(g, T, '돌아가기', 904, 646 - lip / 2, 34, X.neutral, { title: true });
+  // 오른쪽: 메뉴 카드와 큰 버튼
+  for (const [i, [z, c, k, t]] of [['tall', 'sky', 'chest', '보물 창고'], ['tall', 'coral', 'heart', '친구'], ['tall', 'good', 'book', '도감'], ['short', 'gold', 'trophy', '대회'], ['short', 'sky', 'mail', '우편'], ['short', 'coral', 'star', '이벤트']].entries()) { const x = 1064 + (i % 3) * 160, y = i < 3 ? 112 : 416, h = i < 3 ? 288 : 152; nine(g, P[`card_${z}_${c}`], x, y); pic(g, icons[k], x + (i < 3 ? 14 : 24), y + (i < 3 ? 58 : 6), i < 3 ? 116 : 96); text(g, T, t, x + 72, y + h - lip - 25, 25, T.cardText ? T.cardText : X.neutral.length > 1 ? [X.body] : X.neutral); }
+  nine(g, P.ribbon_s_accent, 1054, 92); text(g, T, '새 소식', 1136, 92 + (T.ribbon === 'strap' ? 22 : 29), 22, X.ribbon, { k: .18 }); nine(g, P.dot, 1346, 408); text(g, T, '3', 1366, 424, 20, ['#ffffff']);
+  nine(g, P.btn_l_primary, 1064, 588, 464, 120); text(g, T, '모험 떠나기', 1296, 648 - lip / 2, 46, X.button, { title: true });
+}
+function drawParts(cv, A) { // 부품 전부 늘어놓기
+  const W = 2340, g = cv.getContext('2d'), rows = []; let x = 30, y = 60, h = 0, dir = ''; const all = [...A.list.map(p => ({ dir: p.dir, img: A.P[p.name].img })), ...ICON_IDS.map(k => ({ dir: 'icons', img: A.icons[k], s: .36 }))];
+  for (const p of all) { const w = p.img.width * (p.s || 1), q = p.img.height * (p.s || 1); if (p.dir !== dir) { y += h + (dir ? 64 : 0); x = 30; h = 0; dir = p.dir; rows.push({ t: dir, y: y - 18 }); } if (x + w > W - 20) { x = 30; y += h + 8; h = 0; } rows.push({ ...p, x, y, w, q }); x += w + 8; h = Math.max(h, q); }
+  cv.width = W; cv.height = y + h + 40; const L = g.createLinearGradient(0, 0, 0, cv.height); L.addColorStop(0, A.T.bg.from); L.addColorStop(1, A.T.bg.to); g.fillStyle = L; g.fillRect(0, 0, W, cv.height);
+  for (const r of rows) if (r.t) { g.fillStyle = '#ffffff'; g.strokeStyle = '#00000088'; g.lineWidth = 5; g.font = '700 26px "Malgun Gothic"'; g.strokeText(r.t, 34, r.y); g.fillText(r.t, 34, r.y); } else g.drawImage(r.img, r.x, r.y, r.w, r.q);
+}
+
+// ── 화면 ──
+let cur = themes[q.get('theme')] ? q.get('theme') : ids[0], A = null, busy = Promise.resolve();
+const sync = sheet => history.replaceState(null, '', sheet ? '?sheet=1' : `?theme=${cur}`);
+const mark = sheet => { [...$('list').children].forEach(b => b.setAttribute('aria-pressed', !sheet && b.dataset.k === cur)); $('bSheet').setAttribute('aria-pressed', sheet); $('one').hidden = sheet; $('sheet').hidden = !sheet; $('bExport').disabled = sheet; };
+const run = f => (busy = busy.then(f).catch(e => { console.error(e); $('msg').textContent = '오류: ' + e.message; }));
+const show = id => run(async () => { cur = id; sync(false); mark(false); $('msg').textContent = '그리는 중…'; A = await kit(id); await drawMock($('mock'), A); drawParts($('parts'), A); $('feel').textContent = `${A.T.name}: ${A.T.feel} 아이콘과 캐릭터는 그림 스타일 “${A.T.art}”를 씁니다.`; $('msg').textContent = ''; });
+const compare = () => run(async () => { sync(true); mark(true); const box = $('sheet'); box.replaceChildren(); for (const id of ids) { const f = document.createElement('figure'); f.innerHTML = `<canvas width="2340" height="1080"></canvas><figcaption>${themes[id].name}<small>${themes[id].feel}</small></figcaption>`; f.onclick = () => { show(id); scrollTo(0, 0); }; box.append(f); $('msg').textContent = `${themes[id].name} 그리는 중…`; await drawMock(f.firstChild, await kit(id)); } $('msg').textContent = ''; });
+for (const id of ids) $('list').append(Object.assign(document.createElement('button'), { textContent: themes[id].name, onclick: () => show(id) })), $('list').lastChild.dataset.k = id;
+$('bSheet').onclick = compare;
+
+// ── 내보내기 ── export/ui/<테마>/ 에 PNG + ui_slices.json + README.txt
+const b64 = c => c.toDataURL('image/png').split(',')[1], post = (u, body) => fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+async function exportPack() {
+  const files = {}, slices = {}; for (const p of A.list) { const { img, info } = A.P[p.name]; files[info.file] = b64(img); slices[p.name] = info; }
+  for (const k of ICON_IDS) { files[`icons/icon_${k}.png`] = b64(A.icons[k]); slices['icon_' + k] = { file: `icons/icon_${k}.png`, size: [512, 512] }; }
+  files['backgrounds/bg.png'] = b64(A.bg); slices.bg = { file: 'backgrounds/bg.png', size: [2340, 1080] }; files['preview.png'] = b64($('mock')); files['parts.png'] = b64($('parts'));
+  const r = await post('/api/ui/' + cur, { files, slices, theme: A.T }); if (!r.ok) throw new Error(r.status === 404 ? '서버를 다시 켜 주세요 (open-stylelab.bat). 내보내기 기능이 새로 추가됐습니다.' : await r.text()); return r.json();
+}
+$('bExport').onclick = () => run(async () => { $('msg').textContent = '내보내는 중…'; const r = await exportPack(); $('msg').textContent = `${r.count}개 저장: ${r.dir}`; });
+window.uiThemes = { ids, themes, show, compare, exportPack: () => busy.then(exportPack), ready: () => busy, kit, drawMock,
+  snap: async (name, sel = '#mock') => { await busy; return (await post('/api/snap/' + name, { png: b64(document.querySelector(sel)) })).json(); },
+  snapSheet: async (name, w = 1170, list = ids, cols = 2) => { await busy; const h = Math.round(w * 1080 / 2340), c = document.createElement('canvas'), m = Object.assign(document.createElement('canvas'), { width: 2340, height: 1080 }); c.width = w * cols; c.height = h * Math.ceil(list.length / cols); const g = c.getContext('2d'), err = []; g.imageSmoothingQuality = 'high'; for (const [i, id] of list.entries()) try { await drawMock(m, await kit(id)); g.drawImage(m, (i % cols) * w, Math.floor(i / cols) * h, w, h); } catch (e) { err.push(id + ': ' + e.message); } await post('/api/snap/' + name, { png: b64(c) }); return err; } };
+q.get('sheet') ? compare() : show(cur);
+</script>
+</body>
+</html>

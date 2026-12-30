@@ -1,0 +1,22 @@
+{
+  "id": "stained-glass",
+  "name": "스테인드글라스",
+  "description": "어두운 배경 앞에서 빛이 비치는 유리 조각. 도형마다 불규칙한 조각으로 나뉘고 굵은 납선이 잇는다.",
+  "source": "기본 프리셋 (2026-12-29)",
+  "line": {"color": "#120f0d", "width": 5.5, "opacity": 1, "fill": "#120f0d"},
+  "palette": {"hue": 0, "saturation": 34, "lightness": -9},
+  "shade": {"hue": -14, "saturation": 8, "lightness": -13},
+  "shade2": {"lightness": -9},
+  "highlight": {"lightness": 10},
+  "render": "glass",
+  "renderOpts": {"cell": 34, "lead": "#120f0d", "leadWidth": 2.4, "minSize": 38},
+  "filter": "glass",
+  "paper": {"texture": 0},
+  "background": {"page": "#14161f", "blob": "#2b4d78"},
+  "ui": {"accent": "#e0a92e", "ink": "#f1e6cf", "paper": "#242838", "motif": "paper"},
+  "rules": [
+    "원색 유리처럼 채도 높게, 흰색도 살짝 물든 유리로",
+    "작은 장식은 조각 하나로 (납선이 겹치면 까매짐)",
+    "실루엣은 볼록하고 단순하게"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "sumi",
+  "name": "붓 수묵",
+  "description": "큰 붓 하나로 그린 듯 굵기가 크게 변하고 군데군데 끊기는 먹선, 종이에 스민 담묵. 볼만 붉게.",
+  "source": "기본 프리셋 (2026-12-29)",
+  "line": {"color": "#17130f", "width": 4.8, "opacity": 1, "fill": "#17130f", "brush": {"min": 0, "max": 2.1, "dir": 0.7, "noise": 0.75, "taper": 9}},
+  "palette": {"saturation": -100, "lightness": 4, "keep": ["blush"]},
+  "shade": {"lightness": -20},
+  "shade2": {"lightness": -14},
+  "highlight": {"lightness": 10},
+  "render": "wash",
+  "renderOpts": {"strength": 0.6, "loose": 2.6, "off": 3, "minSize": 10, "core": 0.06, "mid": 0.3, "rim": 0.8},
+  "filter": "sumi",
+  "paper": {"texture": 0.5},
+  "background": {"page": "#f2eee4", "blob": "#e2dccd"},
+  "ui": {"accent": "#b3392c", "ink": "#17130f", "paper": "#faf7ef", "motif": "ink"},
+  "rules": [
+    "선은 적게, 한 획을 길게",
+    "흰 면을 남긴다 — 다 칠하지 않기",
+    "붉은 포인트 하나만"
+  ]
+}

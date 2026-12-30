@@ -1,0 +1,32 @@
+{
+  "id": "clean",
+  "name": "산뜻한 카페",
+  "feel": "선 없는 넓은 색면과 옅은 그림자. 경영·일상·생활 앱.",
+  "art": "papercut",
+  "icon": {},
+  "font": { "title": "IBM Plex Sans KR", "titleWeight": 600, "body": "IBM Plex Sans KR", "weight": 500, "css": ["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600&display=swap"] },
+  "colors": { "primary": "#e8623a", "accent": "#2f6f5e", "neutral": "#ffffff", "danger": "#d9483b", "good": "#5f9e6e", "gold": "#eeb440", "sky": "#8bbcc9", "coral": "#f0a58c", "violet": "#a892c4", "paper": "#fffdf8", "night": "#33403c", "track": "#ece4d6", "slot": "#f4ede0", "line": "#3a3430", "deep": "#4a2f22", "off": "#d8d2c8", "select": "#e8623a" },
+  "text": { "button": ["#ffffff"], "accent": ["#ffffff"], "neutral": ["#3a3430"], "title": ["#3a3430"], "head": ["#3a3430"], "body": "#3a3430", "ribbon": ["#ffffff"] },
+  "base": { "shape": "squircle", "material": "flat", "edge": "none", "lip": 0, "r": 26, "shadow": "soft", "sh": [5, 8, 0.2] },
+  "roles": {
+    "panel": { "r": 28, "sh": [8, 12, 0.16] },
+    "panel_dark": { "r": 28 },
+    "head": { "color": "paper" },
+    "slot": { "shadow": "none", "r": 18 },
+    "chip": { "sh": [2, 5, 0.16] },
+    "tag": { "shadow": "none" },
+    "fill": { "shape": "round" },
+    "track": { "shape": "round" }
+  },
+  "bar": { "gap": 0 },
+  "headLine": "#ece4d6",
+  "headFlat": true,
+  "sym": { "w": 5 },
+  "ribbon": "strap",
+  "ribbonEdge": false,
+  "ribbonR": 4,
+  "pattern": "blobs",
+  "cardShape": "squircle",
+  "cardLite": 0.1,
+  "bg": { "from": "#cfe6da", "to": "#9ccab8", "layers": [["blobs", 1, 1.6]], "glowK": 0.45, "vignette": 0.05 }
+}

@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" role="img" aria-label="흰토끼 식물학자">
+  <defs>
+    <clipPath id="rb-clipSky"><path id="rb-sky" d="M40,60 C60,20 300,15 325,55 C350,120 345,330 320,390 C290,430 70,432 40,392 C15,330 18,110 40,60Z"/></clipPath>
+    <clipPath id="rb-clipHead"><path id="rb-head" d="M126,150 C124,112 150,92 180,92 C210,92 236,112 234,150 C236,164 244,170 250,178 L238,181 L246,193 L232,193 C224,212 204,226 180,226 C156,226 136,212 128,193 L114,193 L122,181 L110,178 C116,170 124,164 126,150Z"/></clipPath>
+    <clipPath id="rb-clipBangs"><path id="rb-bangs" d="M124,148 C118,108 146,82 180,82 C214,82 242,108 236,148 L227,128 L221,152 L207,124 L197,144 L187,120 L178,142 L167,121 L157,146 L146,124 L136,152 Z"/></clipPath>
+    <clipPath id="rb-clipBack"><path id="rb-back" d="M112,140 C108,95 140,66 180,66 C220,66 252,95 248,140 C252,190 262,235 258,282 L242,262 L236,292 L222,266 L138,266 L124,292 L118,262 L102,282 C98,235 108,190 112,140Z"/></clipPath>
+    <clipPath id="rb-clipCloth"><path id="rb-cloth" d="M124,262 C140,246 220,246 236,262 L250,404 C226,416 134,416 110,404Z"/></clipPath>
+    <clipPath id="rb-clipCape"><path id="rb-cape" d="M180,240 C150,240 118,250 100,272 C86,300 80,350 76,400 C100,410 130,404 146,396 L160,330 L180,302 L200,330 L214,396 C230,404 260,410 284,400 C280,350 274,300 260,272 C242,250 210,240 180,240Z"/></clipPath>
+    <clipPath id="rb-clipPot"><path id="rb-pot" d="M161,320 L199,320 L195,350 C194,357 166,357 165,350 Z"/></clipPath>
+    <clipPath id="rb-clipEarL"><path id="rb-earL" d="M146,102 C128,72 116,32 122,13 C128,1 142,4 150,22 C160,46 166,76 167,100Z"/></clipPath>
+    <clipPath id="rb-clipEarR"><path id="rb-earR" d="M194,100 C200,72 214,42 232,27 C246,17 259,23 252,39 C244,59 225,79 214,102Z"/></clipPath>
+    <!-- 홍채 그라데이션: 위는 진하게, 아래는 밝게 -->
+    <linearGradient id="rb-iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--line)"/>
+      <stop offset=".42" style="stop-color:var(--iris-shade)"/>
+      <stop offset="1" style="stop-color:var(--iris)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ── 배경: 하늘 · 구름 · 떠 있는 섬 · 꽃 ── -->
+  <g data-layer="bg">
+    <use href="#rb-sky" class="bg-blob" filter="url(#f-rough)"/>
+    <g clip-path="url(#rb-clipSky)">
+      <g data-bone="clouds">
+        <ellipse class="f-cloud" opacity=".85" cx="88" cy="128" rx="52" ry="20"/>
+        <ellipse class="f-cloud" opacity=".85" cx="118" cy="114" rx="34" ry="20"/>
+        <ellipse class="f-cloud" opacity=".75" cx="292" cy="104" rx="44" ry="16"/>
+        <ellipse class="f-cloud" opacity=".75" cx="312" cy="94" rx="26" ry="14"/>
+      </g>
+      <!-- 떠 있는 섬: 풀 덮인 윗면 + 바위 몸통 + 폭포. 멀수록 하늘색에 묻힘 -->
+      <g opacity=".85">
+        <path class="s-far" d="M250,186 C262,184 300,184 312,186 C308,198 300,206 296,214 C292,226 286,236 280,244 C276,232 270,222 262,212 C256,204 252,196 250,186Z"/>
+        <path class="f-far" d="M250,186 C262,184 300,184 312,186 C306,196 298,202 290,206 C280,210 266,206 258,200 C254,196 251,191 250,186Z"/>
+        <ellipse class="f-leaf" cx="281" cy="185" rx="32" ry="6"/>
+        <path class="f-leaf" d="M258,184 C258,174 270,170 274,180 C276,170 290,168 292,180 C296,174 306,176 304,185Z"/>
+        <path class="f-cloud" opacity=".7" d="M299,190 C302,206 302,230 300,262 L296,262 C298,230 298,206 296,190Z"/>
+      </g>
+      <g opacity=".55">
+        <path class="s-far" d="M52,226 C62,224 84,224 92,226 C88,236 80,248 72,256 C66,246 58,236 52,226Z"/>
+        <ellipse class="f-leaf" cx="72" cy="225" rx="21" ry="4.5"/>
+        <path class="f-leaf" d="M58,224 C58,216 68,214 70,221 C72,214 82,214 84,224Z"/>
+      </g>
+    </g>
+    <!-- 늘어진 꽃송이 (전경 프레임) -->
+    <g data-bone="flowers">
+      <path class="ln" style="stroke:var(--leaf-shade)" d="M30,14 C44,30 52,48 54,62 M70,12 C74,24 80,36 86,46 M298,10 C302,18 304,24 306,30"/>
+      <!-- 늘어진 꽃송이: 위는 크고 아래로 갈수록 작아지는 작은 꽃잎 다발 -->
+      <g class="o" style="stroke-width:calc(var(--lw)*.55)">
+        <ellipse class="f-flower" cx="48" cy="56" rx="6" ry="4.5"/><ellipse class="s-flower" cx="60" cy="58" rx="6" ry="4.5"/>
+        <ellipse class="f-flower" cx="54" cy="66" rx="5.5" ry="4.2"/><ellipse class="s-flower" cx="46" cy="72" rx="5.2" ry="4"/>
+        <ellipse class="f-flower" cx="58" cy="76" rx="5" ry="3.8"/><ellipse class="f-flower" cx="50" cy="84" rx="4.6" ry="3.6"/>
+        <ellipse class="s-flower" cx="57" cy="91" rx="4.2" ry="3.3"/><ellipse class="f-flower" cx="52" cy="98" rx="3.8" ry="3"/>
+        <ellipse class="f-flower" cx="56" cy="105" rx="3.2" ry="2.6"/><ellipse class="s-flower" cx="53" cy="111" rx="2.6" ry="2.2"/>
+        <ellipse class="f-flower" cx="82" cy="48" rx="5" ry="3.8"/><ellipse class="s-flower" cx="91" cy="51" rx="4.6" ry="3.6"/>
+        <ellipse class="f-flower" cx="86" cy="58" rx="4.4" ry="3.4"/><ellipse class="f-flower" cx="91" cy="66" rx="3.8" ry="3"/>
+        <ellipse class="s-flower" cx="87" cy="73" rx="3.2" ry="2.6"/><ellipse class="f-flower" cx="90" cy="79" rx="2.6" ry="2.2"/>
+        <ellipse class="f-flower" cx="302" cy="32" rx="5" ry="3.8"/><ellipse class="s-flower" cx="311" cy="36" rx="4.6" ry="3.6"/>
+        <ellipse class="f-flower" cx="305" cy="42" rx="4.2" ry="3.3"/><ellipse class="f-flower" cx="309" cy="50" rx="3.6" ry="2.9"/>
+        <ellipse class="s-flower" cx="305" cy="57" rx="3" ry="2.5"/><ellipse class="f-flower" cx="308" cy="63" rx="2.4" ry="2"/>
+      </g>
+      <path class="f-leaf o" d="M36,30 C30,18 18,18 14,24 C20,32 30,34 36,30Z"/>
+      <path class="f-leaf o" d="M296,18 C304,6 318,8 320,14 C312,22 302,24 296,18Z"/>
+    </g>
+    <ellipse cx="180" cy="420" rx="110" ry="12" fill="#000" opacity=".08"/>
+  </g>
+
+  <g data-bone="root">
+    <g class="art">
+      <!-- 뒷머리 -->
+      <use href="#rb-back" class="f-hair"/>
+      <g clip-path="url(#rb-clipBack)">
+        <g class="soft">
+          <ellipse class="s-hair" cx="250" cy="220" rx="40" ry="90"/>
+          <ellipse class="s-hair" cx="110" cy="250" rx="20" ry="50"/>
+          <ellipse class="s2-hair" cx="180" cy="236" rx="70" ry="26"/>
+          <ellipse class="h-hair" cx="140" cy="96" rx="22" ry="12"/>
+        </g>
+        <g class="strand ks-hair">
+          <path d="M122,140 C116,180 114,220 112,268"/>
+          <path d="M238,140 C244,180 248,220 250,268"/>
+          <path d="M116,180 C112,210 110,240 108,262"/>
+          <path d="M244,180 C250,210 252,240 254,262"/>
+        </g>
+      </g>
+      <use href="#rb-back" fill="none" class="o"/>
+
+      <!-- 귀 -->
+      <g data-bone="earL">
+        <use href="#rb-earL" class="f-fur"/>
+        <g clip-path="url(#rb-clipEarL)"><g class="soft">
+          <ellipse class="s-fur" cx="164" cy="50" rx="10" ry="56"/>
+          <ellipse class="s2-fur" cx="150" cy="104" rx="20" ry="8"/>
+        </g></g>
+        <path class="f-inner" d="M144,92 C132,66 126,38 129,22 C133,14 140,18 144,30 C150,50 156,74 158,92Z"/>
+        <path class="s-inner" d="M150,92 C146,70 142,46 140,26 C143,22 145,26 146,32 C150,52 155,74 158,92Z"/>
+        <g class="strand ks-fur"><path d="M125,26 C126,42 130,58 136,74"/><path d="M161,52 C163,64 165,78 166,92"/></g>
+        <use href="#rb-earL" fill="none" class="o"/>
+        <!-- 금색 별 머리핀 -->
+        <path class="f-gold o" style="stroke-width:calc(var(--lw)*.7)" d="M150,52 L153,59 L161,60 L155,65 L157,73 L150,69 L143,73 L145,65 L139,60 L147,59Z"/>
+      </g>
+      <g data-bone="earR" data-delay=".5s">
+        <use href="#rb-earR" class="f-fur"/>
+        <g clip-path="url(#rb-clipEarR)"><g class="soft">
+          <ellipse class="s-fur" cx="236" cy="74" rx="22" ry="40"/>
+          <ellipse class="s2-fur" cx="206" cy="104" rx="16" ry="8"/>
+        </g></g>
+        <path class="f-inner" d="M200,92 C208,70 220,48 234,36 C242,30 248,34 244,42 C236,58 222,76 210,94Z"/>
+        <path class="s-inner" d="M206,94 C214,74 226,54 240,40 C244,38 246,40 244,42 C236,58 222,76 210,94Z"/>
+        <g class="strand ks-fur"><path d="M248,34 C240,50 230,64 220,78"/><path d="M198,90 C202,78 208,66 214,56"/></g>
+        <use href="#rb-earR" fill="none" class="o"/>
+      </g>
+
+      <!-- 몸 -->
+      <g data-bone="body">
+        <path class="f-fur o" d="M164,216 L196,216 L198,246 L162,246Z"/>
+        <path class="s2-fur" d="M164,216 L196,216 L197,232 C186,236 174,236 163,232Z"/>
+        <use href="#rb-cloth" class="f-cloth"/>
+        <g clip-path="url(#rb-clipCloth)">
+          <g class="soft">
+            <ellipse class="s-cloth" cx="236" cy="360" rx="34" ry="110"/>
+            <path class="s2-cloth" d="M156,346 L180,320 L204,346 L200,330 L180,306 L160,330Z"/>
+            <ellipse class="h-cloth" cx="164" cy="370" rx="8" ry="40"/>
+          </g>
+          <path class="ln" d="M172,300 L170,412 M190,300 L193,412"/>
+        </g>
+        <use href="#rb-cloth" fill="none" class="o"/>
+
+        <!-- 소매 -->
+        <path class="f-cloth o" d="M120,298 C128,320 142,336 152,342 L162,326 C150,318 138,300 132,284Z"/>
+        <path class="f-cloth o" d="M240,298 C232,320 218,336 208,342 L198,326 C210,318 222,300 228,284Z"/>
+        <path class="s-cloth" d="M236,304 C228,320 218,332 210,337 L206,331 C214,322 224,310 230,296Z"/>
+
+        <!-- 케이프 -->
+        <use href="#rb-cape" class="f-cape"/>
+        <g clip-path="url(#rb-clipCape)">
+          <g class="soft">
+            <ellipse class="s-cape" cx="272" cy="330" rx="34" ry="100"/>
+            <ellipse class="s-cape" cx="180" cy="254" rx="70" ry="10"/>
+            <path class="s-cape" d="M146,396 L160,330 L170,318 L158,400Z"/>
+            <!-- 주름: 접혀 들어간 곳은 2단 그림자, 튀어나온 곳은 하이라이트 -->
+            <path class="s2-cape" d="M118,296 C110,336 104,368 99,402 L109,404 C113,370 119,336 126,298Z"/>
+            <path class="s2-cape" d="M242,296 C250,336 256,368 261,402 L251,404 C247,370 241,336 234,298Z"/>
+            <path class="s2-cape" d="M280,330 C284,360 286,380 286,400 L272,404 C274,380 274,356 272,330Z"/>
+            <ellipse class="h-cape" cx="128" cy="270" rx="26" ry="9" transform="rotate(-24 128 270)"/>
+            <ellipse class="h-cape" cx="96" cy="350" rx="6" ry="34"/>
+            <ellipse class="h-cape" cx="226" cy="262" rx="18" ry="6" transform="rotate(18 226 262)"/>
+          </g>
+          <path class="ln" d="M120,290 C112,330 104,370 100,402 M240,290 C248,330 256,370 260,402"/>
+        </g>
+        <use href="#rb-cape" fill="none" class="o"/>
+        <!-- 금색 테두리 + 자수 -->
+        <g class="k-gold" fill="none" stroke-width="2.6" stroke-linecap="round">
+          <path d="M83,390 C106,398 130,394 143,386"/>
+          <path d="M217,386 C230,394 254,398 277,390"/>
+          <path d="M143,386 L156,331 L180,306 L204,331 L217,386"/>
+          <path d="M98,356 c6,-12 20,-8 16,2 c-3,7 -11,4 -8,-1"/>
+          <path d="M262,356 c-6,-12 -20,-8 -16,2 c3,7 11,4 8,-1"/>
+          <path d="M114,318 c4,-8 13,-5 10,1"/>
+          <path d="M246,318 c-4,-8 -13,-5 -10,1"/>
+        </g>
+        <circle class="f-gold" cx="122" cy="372" r="2.2"/><circle class="f-gold" cx="238" cy="372" r="2.2"/>
+        <circle class="f-gold" cx="104" cy="336" r="1.8"/><circle class="f-gold" cx="256" cy="336" r="1.8"/>
+
+        <!-- 가슴 털 뭉치 (끝이 뾰족한 다발) -->
+        <path class="f-fur o" d="M158,244 L163,259 L170,251 L174,266 L180,254 L186,266 L190,251 L197,259 L202,244 C190,238 170,238 158,244Z"/>
+        <g class="strand ks-fur"><path d="M170,246 L172,258"/><path d="M180,245 L180,256"/><path d="M190,246 L188,258"/></g>
+        <!-- 브로치 + 리본 꼬리 -->
+        <path class="f-ribbon o" d="M175,254 L164,286 L172,282 L176,292 L180,258Z"/>
+        <path class="f-ribbon o" d="M185,254 L196,286 L188,282 L184,292 L180,258Z"/>
+        <circle class="f-gold o" cx="180" cy="250" r="10"/>
+        <circle class="f-gem" cx="180" cy="250" r="5.5"/>
+        <circle fill="#fff" cx="178" cy="248" r="1.8"/>
+      </g>
+
+      <!-- 화분 + 새싹 + 앞발 -->
+      <g data-bone="hands">
+        <use href="#rb-pot" class="f-pot"/>
+        <g clip-path="url(#rb-clipPot)"><g class="soft">
+          <ellipse class="s-pot" cx="198" cy="340" rx="12" ry="26"/>
+          <ellipse class="s2-pot" cx="180" cy="324" rx="24" ry="4"/>
+          <ellipse class="h-pot" cx="169" cy="336" rx="3" ry="12"/>
+        </g></g>
+        <use href="#rb-pot" fill="none" class="o"/>
+        <path class="f-pot o" d="M156,312 L204,312 C206,312 206,322 204,322 L156,322 C154,322 154,312 156,312Z"/>
+        <path class="s-pot" d="M158,319 L202,319 L202,321 L158,321Z"/>
+        <g data-bone="sprout">
+          <path class="ln" style="stroke:var(--leaf-shade);stroke-width:3px;stroke-opacity:1" d="M180,312 C179,302 181,294 180,284"/>
+          <path class="f-leaf o" style="stroke-width:calc(var(--lw)*.8)" d="M180,296 C170,284 156,285 153,291 C161,300 173,300 180,296Z"/>
+          <path class="s-leaf o" style="stroke-width:calc(var(--lw)*.8)" d="M181,290 C190,276 206,276 208,282 C200,292 188,294 181,290Z"/>
+          <circle class="f-flower o" style="stroke-width:calc(var(--lw)*.8)" cx="180" cy="281" r="4.5"/>
+        </g>
+        <ellipse class="f-fur o" cx="160" cy="336" rx="12" ry="11"/>
+        <ellipse class="f-fur o" cx="200" cy="336" rx="12" ry="11"/>
+        <path class="s-fur" d="M150,340 C154,346 166,348 171,340 C168,345 156,346 150,340Z"/>
+        <path class="s-fur" d="M189,340 C194,348 206,346 210,340 C204,346 192,345 189,340Z"/>
+        <path class="ln" d="M155,342 L157,334 M162,344 L163,336 M205,342 L203,334 M198,344 L197,336"/>
+      </g>
+
+      <!-- 머리 -->
+      <g data-bone="head">
+        <use href="#rb-head" class="f-fur"/>
+        <g clip-path="url(#rb-clipHead)">
+          <g class="soft">
+            <ellipse class="s-fur" cx="246" cy="176" rx="30" ry="60"/>
+            <path class="s-fur" opacity=".55" d="M110,118 C150,150 210,150 250,118 L250,96 L110,96Z"/>
+            <!-- 앞머리 바로 아래 진한 그림자 띠 -->
+            <path class="s2-fur" d="M110,128 C150,156 210,156 250,128 L250,112 C210,140 150,140 110,112Z"/>
+            <!-- 주둥이 볼록 + 턱 밑 그림자 = 얼굴 입체감 -->
+            <ellipse class="h-fur" cx="172" cy="200" rx="15" ry="9"/>
+            <ellipse class="s-fur" cx="180" cy="226" rx="40" ry="10"/>
+            <ellipse class="s-fur" cx="132" cy="206" rx="10" ry="14"/>
+          </g>
+          <!-- 볼 털 결 -->
+          <g class="strand ks-fur">
+            <path d="M118,182 L130,186"/><path d="M118,190 L131,192"/>
+            <path d="M242,182 L230,186"/><path d="M242,190 L229,192"/>
+            <path d="M168,214 Q180,219 192,214"/>
+          </g>
+        </g>
+        <use href="#rb-head" fill="none" class="o"/>
+
+        <g data-bone="eyes">
+          <ellipse cx="156" cy="173" rx="11" ry="14" fill="url(#rb-iris)"/>
+          <ellipse cx="204" cy="173" rx="11" ry="14" fill="url(#rb-iris)"/>
+          <ellipse class="f-line" opacity=".85" cx="156" cy="175" rx="4.5" ry="7.5"/>
+          <ellipse class="f-line" opacity=".85" cx="204" cy="175" rx="4.5" ry="7.5"/>
+          <ellipse fill="#fff" cx="151.5" cy="166" rx="4.5" ry="5.5"/>
+          <ellipse fill="#fff" cx="199.5" cy="166" rx="4.5" ry="5.5"/>
+          <circle fill="#fff" cx="160.5" cy="181" r="1.8"/>
+          <circle fill="#fff" cx="208.5" cy="181" r="1.8"/>
+          <path class="f-line" d="M139,163 C146,151 166,150 174,160 L175,164 C165,156 149,156 141,167Z"/>
+          <path class="f-line" d="M141,167 L132,162 L139,160Z"/>
+          <path class="f-line" d="M221,163 C214,151 194,150 186,160 L185,164 C195,156 211,156 219,167Z"/>
+          <path class="f-line" d="M219,167 L228,162 L221,160Z"/>
+          <path class="ln" d="M147,187 Q156,190 165,187 M195,187 Q204,190 213,187"/>
+        </g>
+        <ellipse class="f-blush" opacity=".5" cx="139" cy="194" rx="11" ry="5"/>
+        <ellipse class="f-blush" opacity=".5" cx="221" cy="194" rx="11" ry="5"/>
+        <path class="f-inner o" style="stroke-width:calc(var(--lw)*.5)" d="M176,196 L184,196 L180,201Z"/>
+        <path class="ln" d="M180,201 L180,205 M174,206 Q177,209 180,205 Q183,209 186,206"/>
+
+        <!-- 앞머리 -->
+        <use href="#rb-bangs" class="f-hair"/>
+        <g clip-path="url(#rb-clipBangs)">
+          <g class="soft">
+            <ellipse class="s-hair" cx="232" cy="130" rx="26" ry="40"/>
+            <path class="s-hair" d="M120,132 L136,152 L146,124 L157,146 L167,121 L178,142 L187,120 L197,144 L207,124 L221,152 L227,128 L240,140 L240,156 L120,156Z" opacity=".8"/>
+            <ellipse class="s2-hair" cx="240" cy="120" rx="10" ry="26"/>
+          </g>
+          <!-- 천사 고리 하이라이트 -->
+          <path fill="#fff" opacity=".85" d="M136,108 C156,94 204,94 226,108 C222,102 206,99 200,100 L196,105 L190,99 C180,98 172,98 166,100 L161,105 L157,100 C148,101 140,104 136,108Z"/>
+          <!-- 머리카락 결: 다발마다 가운데 선 -->
+          <g class="strand ks-hair">
+            <path d="M150,96 C146,110 142,124 140,144"/>
+            <path d="M162,92 C158,106 156,116 156,138"/>
+            <path d="M174,88 C172,102 170,112 168,118"/>
+            <path d="M186,88 C186,100 186,110 186,116"/>
+            <path d="M200,92 C202,104 202,116 198,138"/>
+            <path d="M212,96 C216,110 218,124 218,146"/>
+            <path d="M226,108 C228,116 228,122 227,126"/>
+          </g>
+        </g>
+        <use href="#rb-bangs" fill="none" class="o"/>
+
+        <!-- 옆머리 -->
+        <g data-bone="locks">
+          <path class="f-hair o" d="M128,140 C114,170 112,220 122,264 L130,246 L135,270 C143,232 141,182 141,150Z"/>
+          <path class="f-hair o" d="M232,140 C246,170 248,220 238,264 L230,246 L225,270 C217,232 219,182 219,150Z"/>
+          <path class="s-hair" d="M226,170 C230,200 230,232 228,250 L224,250 C224,226 224,196 222,170Z"/>
+          <path class="s-hair" d="M138,168 C139,198 139,230 136,254 L132,250 C135,228 136,198 135,168Z"/>
+          <g class="strand ks-hair">
+            <path d="M126,158 C120,190 119,222 124,252"/><path d="M134,176 C132,204 132,230 132,250"/>
+            <path d="M234,158 C240,190 241,222 236,252"/><path d="M228,176 C230,204 230,230 230,250"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g data-layer="fx"></g>
+  </g>
+</svg>

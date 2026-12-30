@@ -1,0 +1,43 @@
+{
+  "id": "cat-barista",
+  "name": "고양이 바리스타",
+  "type": "character",
+  "palette": {
+    "fur": "#f8e7cf",
+    "patch": "#e5934c",
+    "inner": "#f4a7a0",
+    "apron": "#6f9b5a",
+    "cup": "#fffaf0",
+    "blush": "#f59a9a",
+    "leaf": "#a5d27a"
+  },
+  "proportion": "2.2등신. 머리 폭(170) ≈ 몸 폭(136) × 1.25. 캐릭터 높이 ≈ 290 (viewBox 380 중)",
+  "checklist": [
+    "오른쪽 귀~정수리에 주황 얼룩 (왼쪽엔 없음)",
+    "머리 위 새싹: 큰 잎 오른쪽(진한 색), 작은 잎 왼쪽",
+    "초록 앞치마 + 곡선 주머니",
+    "양 앞발로 흰 머그, 손잡이는 오른쪽",
+    "세로 타원 눈 + 흰 하이라이트(오른쪽 위), 'ω' 입, 볼터치",
+    "꼬리는 몸 오른쪽에서 위로 말려 올라감"
+  ],
+  "bones": {
+    "root":   { "pivot": "50% 100%" },
+    "body":   { "pivot": "50% 100%" },
+    "head":   { "pivot": "50% 95%" },
+    "tail":   { "pivot": "0% 100%" },
+    "sprout": { "pivot": "50% 100%" },
+    "eyes":   { "pivot": "50% 50%" },
+    "steam":  { "pivot": "50% 100%" }
+  },
+  "anims": {
+    "idle": {
+      "body":   "sl-breathe 2.6s ease-in-out infinite",
+      "head":   "sl-bob 2.6s ease-in-out infinite",
+      "tail":   "sl-sway 3.2s ease-in-out infinite",
+      "sprout": "sl-swing 2.2s ease-in-out infinite",
+      "eyes":   "sl-blink 4.2s infinite",
+      "steam":  "sl-steam 2.4s ease-out infinite"
+    }
+  },
+  "react": { "bone": "root", "anim": "sl-hop .55s ease-out", "particle": "heart", "count": 3, "origin": [180, 110] }
+}

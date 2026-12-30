@@ -1,0 +1,20 @@
+{
+  "id": "toon-cafe",
+  "name": "툰 (카페풍)",
+  "description": "굵은 진갈색 외곽선, 1단 셀 셰이딩, 따뜻한 파스텔. 아늑한 카페 경영 게임 일러스트 계열.",
+  "source": "Play 스토어 '모닥불 고양이 카페' 스크린샷 관찰 (2026-11-26) — 스타일 경향만 추출",
+  "line": { "color": "#4a2c22", "width": 5, "opacity": 1 },
+  "palette": { "hue": 0, "saturation": 0, "lightness": 0 },
+  "shade": { "hue": -6, "saturation": -6, "lightness": -13 },
+  "filter": "none",
+  "paper": { "texture": 0 },
+  "background": { "page": "#fbefdc", "blob": "#ffd59e" },
+  "ui": { "accent": "#c9553c", "ink": "#4a2c22", "paper": "#fff6e6", "motif": "wood" },
+  "rules": [
+    "모든 도형은 닫힌 외곽선, 검정 대신 진갈색",
+    "그림자는 한 단계, 경계가 딱 떨어지는 셀 셰이딩 (빛은 왼쪽 위)",
+    "2~2.5등신, 눈은 세로 타원 + 흰 하이라이트 1개",
+    "볼터치 필수, 채도 높은 색은 포인트에만",
+    "소품도 같은 굵기 외곽선 (원근으로 줄이지 않음)"
+  ]
+}

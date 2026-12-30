@@ -1,0 +1,22 @@
+{
+  "id": "embroidery",
+  "name": "자수",
+  "description": "천 위에 놓은 자수 와펜. 도형마다 짧은 땀이 벽돌처럼 엇갈리며 완만하게 휜 줄을 따라 채워지고(부위마다 방향 다름), 실 색이 줄마다 미세하게 다르며 광택선이 있음. 외곽선은 되박음질, 눈은 매듭수.",
+  "source": "기본 프리셋 (2026-11-28) — 손바느질 질감. v2: 패턴 대신 도형별 땀 생성",
+  "line": { "color": "#4a3634", "width": 3.4, "opacity": 0.95, "dash": "5 1.8", "fill": "#2e2220" },
+  "palette": { "hue": 0, "saturation": 4, "lightness": -2 },
+  "shade": { "hue": -4, "saturation": 2, "lightness": -10 },
+  "shade2": { "lightness": -8 },
+  "highlight": { "lightness": 10 },
+  "render": "stitch",
+  "renderOpts": { "row": 3.9, "len": 11, "gap": 1.9, "bend": 0.13, "minSize": 15 },
+  "filter": "thread",
+  "paper": { "texture": 0 },
+  "background": { "page": "#ece3d2", "blob": "#e1d5bf" },
+  "ui": { "accent": "#c0573f", "ink": "#4a3634", "paper": "#f7f0e2", "motif": "paper" },
+  "rules": [
+    "면은 땀으로 자동 생성 — 도형을 너무 잘게 쪼개면 땀이 안 들어가 단색으로 남음(지름 15 미만)",
+    "외곽선은 되박음질(짧은 점선). 아주 짧은 선은 땀 한두 개로만 보일 수 있음",
+    "그림자 조각도 각자 다른 방향의 땀으로 채워져 실 결이 바뀌어 보임"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "woodcut",
+  "name": "목판화",
+  "description": "나무판에 새겨 찍은 판화. 살짝 각진 윤곽, 굵은 먹판, 그림자 쪽에서 빛 쪽으로 가늘어지는 칼자국. 색판은 네 가지만.",
+  "source": "기본 프리셋 (2026-12-29)",
+  "line": {"color": "#211a16", "width": 5, "opacity": 1, "brush": {"min": 0.5, "max": 1.7, "dir": 0.5, "noise": 0.35, "taper": 5}},
+  "palette": {"inks": ["#c4472e", "#d9a03a", "#23608a", "#4f8a63"], "white": "#f6ecd6", "paper": "#efe3c8", "density": 0.95, "whiteCream": 24},
+  "shade": {"lightness": -8},
+  "shade2": {"lightness": -6},
+  "highlight": {"lightness": 6},
+  "shape": {"facet": 1.5},
+  "render": "carve",
+  "renderOpts": {"ink": "#211a16", "gap": 6.4, "width": 4.4, "angle": 24, "reach": 0.24, "minSize": 14},
+  "filter": "block",
+  "paper": {"texture": 0.35},
+  "background": {"page": "#efe3c8", "blob": "#c9553a"},
+  "ui": {"accent": "#c4472e", "ink": "#211a16", "paper": "#f6ecd6", "motif": "wood"},
+  "rules": [
+    "색판 4가지 + 먹판만",
+    "칼자국 방향이 하나로 통일되니 그림자 도형은 오른쪽 아래로",
+    "가는 선은 끊겨도 됨 — 굵은 덩어리가 우선"
+  ]
+}

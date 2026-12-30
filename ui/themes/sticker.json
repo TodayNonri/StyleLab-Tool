@@ -1,0 +1,30 @@
+{
+  "id": "sticker",
+  "name": "응원 스티커",
+  "feel": "둥글고 반들한 스포츠·미니게임. 흰 안쪽 줄과 얇은 두께, 흰 테두리 아이콘.",
+  "art": "toon-cafe",
+  "icon": { "sticker": 7, "line": "#2f3a78" },
+  "font": { "title": "Jua", "body": "Jua", "css": ["https://fonts.googleapis.com/css2?family=Jua&display=swap"] },
+  "colors": { "primary": "#4a72f0", "accent": "#ff8f35", "neutral": "#ffffff", "danger": "#f4554c", "good": "#27b586", "gold": "#ffcc33", "sky": "#3fb0f2", "coral": "#ff7d6b", "violet": "#8f6cf0", "paper": "#fbfcff", "night": "#2f3a78", "track": "#dfe5f6", "slot": "#e6ebf9", "line": "#5f6bab", "deep": "#1c1f6b", "off": "#c3cadd" },
+  "text": { "button": ["#ffffff", "#2c3f9c"], "accent": ["#ffffff", "#b04c10"], "neutral": ["#2f3a78"], "title": ["#2f3a78"], "head": ["#ffffff", "#2c3f9c"], "body": "#2f3a78", "ribbon": ["#ffffff", "#b04c10"] },
+  "base": { "shape": "round", "material": "plastic", "edge": "outline", "line": "self", "lineK": 0.55, "lw": 2.4, "inner": [1, 2.4, "#ffffff", 0.62], "lip": 5, "r": 26 },
+  "roles": {
+    "button": { "deco": ["net"] },
+    "button.neutral": { "deco": [], "inner": [1, 2.6, "#ffffff", 1] },
+    "panel": { "material": "flat", "edge": "none", "lip": 0, "r": 22, "sh": [5, 7, 0.26] },
+    "panel_dark": { "material": "flat", "edge": "outline", "lip": 0, "r": 22 },
+    "head": { "material": "plastic", "small": true, "deco": ["net"] },
+    "chip": { "line": "line", "inner": null, "material": "flat" },
+    "title": { "line": "line", "inner": null, "material": "flat" },
+    "tag": { "line": "#ffffff", "material": "flat", "inner": null },
+    "dot": { "line": "#ffffff", "inner": null },
+    "bubble": { "material": "flat", "line": "line", "inner": null },
+    "slot": { "material": "flat", "inner": null, "line": "line", "sunk": 0.22 },
+    "track": { "material": "flat", "inner": null, "line": "line" },
+    "joybase": { "material": "flat", "line": "#ffffff", "lw": 7, "inner": null, "alpha": 0.4 },
+    "round": {}
+  },
+  "ribbon": "curved",
+  "pattern": "arcs",
+  "bg": { "from": "#5a86ff", "to": "#8fd6ff", "layers": [["arcs", 7, 0.7], ["bubbles", 2, 0.5]], "glowK": 0.45, "vignette": 0.12 }
+}

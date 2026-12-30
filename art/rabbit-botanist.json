@@ -1,0 +1,60 @@
+{
+  "id": "rabbit-botanist",
+  "name": "흰토끼 식물학자",
+  "type": "character",
+  "styleHome": "lavender-anime",
+  "palette": {
+    "fur": "#f4f0f4",
+    "hair": "#efe9f2",
+    "inner": "#f2b8c6",
+    "iris": "#e8a948",
+    "cloth": "#f3ece2",
+    "cape": "#8f73b8",
+    "ribbon": "#5d4a86",
+    "gold": "#d4ad5e",
+    "gem": "#7a4fb0",
+    "pot": "#c9825a",
+    "leaf": "#9cc979",
+    "flower": "#b79ae0",
+    "blush": "#f2a0b0",
+    "far": "#9fbfe0",
+    "cloud": "#ffffff"
+  },
+  "proportion": "허리 위 구도(바스트샷). 머리 폭 ≈ 어깨 폭 × 0.65, 귀 길이 ≈ 얼굴 높이. 눈은 얼굴 폭의 약 1/5",
+  "checklist": [
+    "왼쪽 귀는 곧게 서고 금색 별 핀, 오른쪽 귀는 바깥으로 꺾임",
+    "흰 머리카락: 앞머리와 옆머리 끝이 뾰족한 다발",
+    "호박색 눈: 위가 진한 그라데이션 + 큰 반사광(왼쪽 위) + 작은 점(오른쪽 아래)",
+    "라벤더 케이프, 앞이 V자로 열림, 금색 테두리 + 소용돌이 자수",
+    "목에 금 브로치(보라 보석) + 진보라 리본 꼬리 2개",
+    "양 앞발로 테라코타 화분, 새싹 2잎 + 보라 꽃봉오리"
+  ],
+  "bones": {
+    "root":    { "pivot": "50% 100%" },
+    "body":    { "pivot": "50% 100%" },
+    "head":    { "pivot": "50% 90%" },
+    "earL":    { "pivot": "60% 100%" },
+    "earR":    { "pivot": "20% 100%" },
+    "eyes":    { "pivot": "50% 50%" },
+    "locks":   { "pivot": "50% 0%" },
+    "hands":   { "pivot": "50% 100%" },
+    "sprout":  { "pivot": "50% 100%" },
+    "clouds":  { "pivot": "50% 50%" },
+    "flowers": { "pivot": "50% 0%" }
+  },
+  "anims": {
+    "idle": {
+      "body":    "sl-breathe 3s ease-in-out infinite",
+      "head":    "sl-bob 3s ease-in-out infinite",
+      "earL":    "sl-ear 2.8s ease-in-out infinite",
+      "earR":    "sl-ear 2.8s ease-in-out infinite",
+      "eyes":    "sl-blink 4.6s infinite",
+      "locks":   "sl-ear 3.4s ease-in-out infinite",
+      "hands":   "sl-float 3s ease-in-out infinite",
+      "sprout":  "sl-swing 2.4s ease-in-out infinite",
+      "clouds":  "sl-drift 9s ease-in-out infinite",
+      "flowers": "sl-ear 4s ease-in-out infinite"
+    }
+  },
+  "react": { "bone": "root", "anim": "sl-hop .55s ease-out", "particle": "star", "count": 3, "origin": [180, 100] }
+}

@@ -1,0 +1,20 @@
+; Style Lab에서 내보낸 캐릭터를 확인하는 Godot 4 프로젝트.
+; 캐릭터 씬은 res://art/<id>/<id>.tscn (뷰어의 'Godot로 보내기' 버튼이 생성)
+
+config_version=5
+
+[application]
+
+config/name="StyleLab Preview"
+run/main_scene="res://lineup.tscn"
+config/features=PackedStringArray("4.7")
+
+[display]
+
+window/size/viewport_width=1300
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+environment/defaults/default_clear_color=Color(0.984, 0.937, 0.863, 1)

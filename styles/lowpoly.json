@@ -1,0 +1,23 @@
+{
+  "id": "lowpoly",
+  "name": "로우폴리",
+  "description": "곡선을 각지게 깎고 삼각형 면으로 나눠 면마다 다른 빛을 받는다. 외곽선 없음.",
+  "source": "기본 프리셋 (2026-12-29)",
+  "line": {"color": "#3a3f55", "width": 3, "opacity": 0.9, "outline": 0, "fill": "#262a3a"},
+  "palette": {"hue": 0, "saturation": 8, "lightness": -3},
+  "shade": {"hue": -8, "saturation": 4, "lightness": -13},
+  "shade2": {"lightness": -9},
+  "highlight": {"lightness": 8},
+  "shape": {"facet": 5},
+  "render": "lowpoly",
+  "renderOpts": {"cell": 36, "contrast": 14, "minSize": 10},
+  "filter": "none",
+  "paper": {"texture": 0},
+  "background": {"page": "#dde6ee", "blob": "#b7cede"},
+  "ui": {"accent": "#3d7ea6", "ink": "#2d3348", "paper": "#f3f7fa", "motif": "paper"},
+  "rules": [
+    "색 하나에 면 여러 개 — 무늬보다 덩어리로 구분",
+    "가는 부속은 삼각형 하나로 읽히게",
+    "눈은 둥글게 유지 (형태 변형에서 제외됨)"
+  ]
+}

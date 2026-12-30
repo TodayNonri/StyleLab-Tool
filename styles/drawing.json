@@ -1,0 +1,21 @@
+{
+  "id": "drawing",
+  "name": "드로잉 (색연필)",
+  "description": "스케치북에 연필로 그리고 색연필로 칠한 느낌. 흔들리는 가는 선 + 살짝 겹친 스케치 선, 색연필 결, 그림자는 빗금(해칭).",
+  "source": "기본 프리셋 (2026-11-26)",
+  "line": { "color": "#3d332e", "width": 3.2, "opacity": 0.92 },
+  "palette": { "hue": 0, "saturation": -14, "lightness": 4, "mix": { "color": "#fff6e4", "amount": 0.08 } },
+  "shade": { "hue": -4, "saturation": -4, "lightness": -7, "hatch": true, "hatchGap": 6.5, "hatchOpacity": 0.42 },
+  "shade2": { "lightness": -6 },
+  "highlight": { "lightness": 7, "saturation": -6 },
+  "filter": "sketch",
+  "paper": { "texture": 0.5 },
+  "background": { "page": "#f7f2e7", "blob": "#efe6d2" },
+  "ui": { "accent": "#c0583e", "ink": "#3d332e", "paper": "#fffaf0", "motif": "paper" },
+  "rules": [
+    "선은 툰보다 가늘게(3px대), 끝을 살짝 넘겨 그린 느낌은 필터가 처리",
+    "그림자는 단색이 아니라 빗금 — 그림자 도형을 툰보다 넓게 잡아야 빗금이 보임",
+    "하이라이트는 칠하지 않고 종이를 남기는 느낌",
+    "채도를 낮춘 색연필 톤, 원색 금지"
+  ]
+}

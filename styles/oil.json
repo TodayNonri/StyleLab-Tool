@@ -1,0 +1,22 @@
+{
+  "id": "oil",
+  "name": "유화",
+  "description": "외곽선 없이 두꺼운 붓 자국만으로 형태를 만든다. 획이 덩어리를 감싸 돌고, 빛 쪽엔 밝은 물감이 두껍게 얹힌다.",
+  "source": "기본 프리셋 (2026-12-29)",
+  "line": {"color": "#4a3426", "width": 4, "opacity": 0.9, "outline": 0, "fill": "#241a16", "brush": {"min": 0.4, "max": 1.6, "noise": 0.4}},
+  "palette": {"hue": 0, "saturation": 4, "lightness": -6},
+  "shade": {"hue": -14, "saturation": 8, "lightness": -14},
+  "shade2": {"lightness": -10},
+  "highlight": {"lightness": 8},
+  "render": "paint",
+  "renderOpts": {"width": 12, "len": 30, "density": 3.6, "contrast": 15, "minSize": 12},
+  "filter": "oil",
+  "paper": {"texture": 0},
+  "background": {"page": "#cfc3a8", "blob": "#7f9a98"},
+  "ui": {"accent": "#a8502f", "ink": "#3a2c22", "paper": "#f0e6d0", "motif": "paper"},
+  "rules": [
+    "외곽선이 없으니 이웃 부위의 명도·색상을 벌려 경계를 만들 것",
+    "큰 덩어리 위주. 붓 폭(10px)보다 작은 무늬는 뭉개짐",
+    "그림자는 검정이 아니라 차가운/붉은 색으로"
+  ]
+}

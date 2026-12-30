@@ -1,0 +1,25 @@
+{
+  "id": "minhwa",
+  "name": "민화",
+  "description": "한지에 그린 민화. 강약 있는 먹선, 오방색 계열 광물 안료(연지·석황·석록·청록·회청·자색)로 바뀐 채색, 흰 부분은 호분, 안료 특유의 분 이는 입자.",
+  "source": "기본 프리셋 (2026-11-28) — 먹/수묵 계열의 한국 전통 채색",
+  "line": { "color": "#2b2622", "width": 3.2, "opacity": 0.92 },
+  "palette": {
+    "inks": ["#c2463a", "#d9a441", "#6f9a58", "#4f8f8a", "#3f5f8f", "#8a5a8c"],
+    "white": "#f6f0e2",
+    "paper": "#efe4cc",
+    "density": 1
+  },
+  "shade": { "lightness": -10, "saturation": -4 },
+  "shade2": { "lightness": -8 },
+  "highlight": { "lightness": 8, "saturation": -8 },
+  "filter": "minhwa",
+  "paper": { "texture": 0.5 },
+  "background": { "page": "#efe4cc", "blob": "#e5d6b6" },
+  "ui": { "accent": "#c2463a", "ink": "#2b2622", "paper": "#f6eedb", "motif": "ink" },
+  "rules": [
+    "색은 안료 6가지(연지·석황·석록·청록·회청·자색) 농도로 자동 변환, 흰색은 호분",
+    "먹선은 또렷하게 — 민화는 선이 형태를 잡음",
+    "그림자는 같은 안료를 한 번 더 덧칠한 정도로 약하게"
+  ]
+}

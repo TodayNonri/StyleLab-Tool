@@ -1,0 +1,20 @@
+{
+  "id": "riso",
+  "name": "리소그래프",
+  "description": "형광 핑크·블루·선플라워 옐로·그린 4도 별색 인쇄. 모든 색이 가장 가까운 잉크로 바뀌고, 판이 살짝 어긋나 겹친 자국과 거친 잉크 입자가 남는다.",
+  "source": "기본 프리셋 (2026-11-27)",
+  "line": { "color": "#3255a4", "width": 3.4, "opacity": 0.95 },
+  "palette": { "inks": ["#ff48b0", "#3255a4", "#ffb511", "#5eb84d"], "paper": "#f6f1e6", "density": 0.8 },
+  "shade": { "lightness": -12, "saturation": 6 },
+  "shade2": { "lightness": -10 },
+  "highlight": { "lightness": 12, "saturation": -10 },
+  "filter": "riso",
+  "paper": { "texture": 0.4 },
+  "background": { "page": "#f6f1e6", "blob": "#ffd3e9" },
+  "ui": { "accent": "#ff48b0", "ink": "#3255a4", "paper": "#fffaf2", "motif": "paper" },
+  "rules": [
+    "색은 잉크 4개(핑크·블루·옐로·그린)의 농도로만 — 팔레트 색이 가장 가까운 잉크로 자동 변환됨",
+    "판 어긋남·입자는 필터가 처리. 큰 면을 넓게 써야 별색 느낌이 산다",
+    "그림자는 같은 잉크의 진한 농도 (색상 변경 없이)"
+  ]
+}

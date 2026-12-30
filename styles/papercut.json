@@ -1,0 +1,21 @@
+{
+  "id": "papercut",
+  "name": "종이 오리기",
+  "description": "색종이를 오려 겹쳐 붙인 입체 콜라주. 외곽선 없이 조각마다 그림자가 떨어지고, 가장자리가 가위로 자른 듯 살짝 울퉁불퉁.",
+  "source": "기본 프리셋 (2026-11-27)",
+  "line": { "color": "#4a3a30", "width": 3, "opacity": 0.9, "outline": 0 },
+  "palette": { "hue": 0, "saturation": -6, "lightness": 2 },
+  "shade": { "hue": -4, "saturation": -4, "lightness": -12 },
+  "shade2": { "lightness": -10 },
+  "highlight": { "lightness": 9, "saturation": -4 },
+  "filter": "fiber",
+  "elementFilter": "cut",
+  "paper": { "texture": 0 },
+  "background": { "page": "#efe6d6", "blob": "#e2d4bb" },
+  "ui": { "accent": "#d4613e", "ink": "#4a3a30", "paper": "#fbf5ea", "motif": "paper" },
+  "rules": [
+    "외곽선 대신 '조각 겹침'으로 형태를 읽히게 — 겹치는 부위는 색 차이를 분명히",
+    "그림자 도형도 조각 하나 → 너무 잘게 쪼개지 말 것",
+    "눈·입 같은 작은 선은 남는다 (.ln)"
+  ]
+}

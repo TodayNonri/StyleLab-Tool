@@ -1,0 +1,32 @@
+{
+  "id": "jelly",
+  "name": "젤리 퍼즐",
+  "feel": "말랑한 젤리와 또렷한 광택, 흰 테두리. 매치3·캐주얼.",
+  "art": "glossy",
+  "icon": { "sticker": 5 },
+  "font": { "title": "Bagel Fat One", "body": "Jua", "css": ["https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap", "https://fonts.googleapis.com/css2?family=Jua&display=swap"] },
+  "colors": { "primary": "#ff4f97", "accent": "#ff9f1c", "neutral": "#8fd8ff", "danger": "#f2404f", "good": "#45c95a", "gold": "#ffc62b", "sky": "#35b8ff", "coral": "#ff7f7f", "violet": "#9a5cf5", "paper": "#fff7fc", "night": "#6a3fb0", "track": "#7a4fb8", "slot": "#ffe3f1", "line": "#a83a80", "deep": "#5a1060", "off": "#c9bfd0", "select": "#ffe14d" },
+  "text": { "button": ["#ffffff", "#b01560"], "accent": ["#ffffff", "#b34a00"], "neutral": ["#ffffff", "#1f6fae"], "title": ["#c02a78"], "head": ["#ffffff", "#b01560"], "body": "#7a2a6a", "ribbon": ["#ffffff", "#b34a00"] },
+  "base": { "shape": "squircle", "material": "jelly", "frame": ["white", 4.5], "edge": "outline", "line": "self", "lineK": 0.34, "lw": 2.2, "lip": 7, "r": 30 },
+  "roles": {
+    "panel": { "material": "flat", "frame": ["#ff9ccc", 9], "r": 30, "lip": 6 },
+    "panel_dark": { "material": "flat", "r": 30 },
+    "head": { "small": true },
+    "card": { "color": "paper", "material": "flat", "frame": ["white", 4], "r": 26 },
+    "chip": { "color": "paper", "material": "flat", "frame": null },
+    "title": { "color": "paper", "material": "flat", "frame": null, "lw": 3 },
+    "tag": { "frame": ["white", 3] },
+    "dot": { "frame": ["white", 3] },
+    "slot": { "material": "flat", "frame": ["white", 4], "sunk": 0.16 },
+    "bubble": { "material": "flat", "line": "#ff9ccc", "lw": 4 },
+    "track": { "material": "flat", "frame": ["white", 3], "sunk": 0.5 },
+    "fill": { "shape": "round" },
+    "ribbon": { "frame": null }
+  },
+  "bar": { "gap": 5 },
+  "ribbon": "curved",
+  "pattern": "bubbles",
+  "cardShape": "squircle",
+  "cardGap": 11,
+  "bg": { "from": "#7fd4ff", "to": "#ffb9e2", "layers": [["bubbles", 3.4, 1]], "glowK": 0.55, "vignette": 0.06 }
+}

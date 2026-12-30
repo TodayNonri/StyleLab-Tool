@@ -1,0 +1,19 @@
+{
+  "id": "storybook",
+  "name": "동화책",
+  "description": "연필 선이 계속 미세하게 떨리는 line boil, 맑은 원색에 가까운 따뜻한 채색, 종이 그레인. (v2: 세피아 누런기 제거)",
+  "source": "기본 프리셋 — 2026-11-28 사용자 피드백 '누렇다, 원색이 더 나왔으면' 반영",
+  "line": { "color": "#3b2f2a", "width": 2.6, "opacity": 0.9 },
+  "palette": { "hue": 0, "saturation": -4, "lightness": 0, "mix": { "color": "#fff4e2", "amount": 0.04 } },
+  "shade": { "hue": -6, "saturation": 2, "lightness": -12 },
+  "filter": "pencil",
+  "paper": { "texture": 0.45 },
+  "background": { "page": "#f6f1e6", "blob": "#ece3d0" },
+  "ui": { "accent": "#c4573e", "ink": "#3b2f2a", "paper": "#fbf7ee", "motif": "paper" },
+  "rules": [
+    "선은 가늘고 약간 흔들리게 (필터가 떨림 처리)",
+    "색은 맑게 — 원래 색을 거의 그대로, 아주 살짝 따뜻하게만",
+    "그림자에 해칭 선(ln 클래스 짧은 사선)을 추가하면 더 동화책다움",
+    "둥글고 부드러운 실루엣, 날카로운 각 최소화"
+  ]
+}

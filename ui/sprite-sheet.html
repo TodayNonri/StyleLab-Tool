@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprite Sheet Export</title>
+<link rel="stylesheet" href="../lib/base.css">
+<style>
+  /* 그림 → 게임용 PNG: 정지 512, 아이콘 128, 애니마다 가로 시트 (기본 256×8) */
+  body { margin:0; padding:20px 16px 40px; background:#e9e1d1; color:#3b2f2a; font-family:system-ui,sans-serif; }
+  h2 { font-size:16px; margin:22px 0 6px; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; }
+  .chk { background:repeating-conic-gradient(#efe8da 0 25%, #f8f4ec 0 50%) 0 0/12px 12px; border-radius:6px; padding:4px; }
+  canvas, img { display:block; }
+  .sheet img { width:100%; max-width:1024px; height:auto; }
+  small { display:block; font-size:11px; opacity:.7; margin-top:2px; }
+  #work { position:absolute; left:-9999px; width:600px; }
+</style>
+</head>
+<body>
+<div id="fx" style="position:absolute;width:0;height:0;overflow:hidden"></div>
+<div id="work"></div>
+<p>?art=cat-barista,rabbit-botanist&amp;style=storybook&amp;frames=8&amp;size=256 → <code>await exportSheets()</code> → snaps/sheet__*.png</p>
+<div id="out"></div>
+<script type="module">
+import { applyStyle, ensureRoleCss } from '../lib/stylelab.js';
+import { presetsCss } from '../lib/anims.js';
+import { squareBox, bakePose, svgPng, sheet } from '../lib/frames.js';
+
+const q = new URLSearchParams(location.search);
+const arts = (q.get('art') || 'cat-barista').split(','), frames = +(q.get('frames') || 8), size = +(q.get('size') || 256);
+const get = (u, t = 'json') => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(`${u} ${r.status}`); return r[t](); });
+document.head.appendChild(Object.assign(document.createElement('style'), { textContent: presetsCss() }));
+document.getElementById('fx').innerHTML = await get('../lib/filters.svg', 'text');
+const defs = document.querySelector('#fx defs');
+const style = await get(`../styles/${q.get('style') || 'storybook'}.json`);
+const results = [];
+
+for (const art of arts) {
+  const [svg, meta] = await Promise.all([get(`../art/${art}.svg`, 'text'), get(`../art/${art}.json`)]);
+  ensureRoleCss(Object.keys(meta.palette));
+  const work = document.getElementById('work');
+  work.innerHTML = svg;
+  const host = work.querySelector('svg');
+  applyStyle(host, meta, style);
+  host.querySelectorAll('[data-bone]').forEach(el => { el.style.animation = 'none'; });
+  await new Promise(r => setTimeout(r, 50));
+
+  const files = {};
+  // 정지 그림 512 (원본 화면 기준, 바닥 그림자 포함)
+  files[`${art}.png`] = await svgPng(bakePose(host, defs, squareBox(host, 'canvas', 0)), 512);
+  // 아이콘 128 (캐릭터에 딱 맞게 크롭, 바닥 그림자 제외)
+  // (굽기가 인라인 style을 지우므로 display:none 대신 잠시 떼어냄)
+  const bg = host.querySelector('[data-layer="bg"]'), bgNext = bg?.nextSibling;
+  bg?.remove();
+  files[`${art}_icon.png`] = await svgPng(bakePose(host, defs, squareBox(host, 'tight', .05)), 128);
+  if (bg) host.insertBefore(bg, bgNext);
+  // 애니마다 루프 시트 (원본 화면 기준이라 프레임 간 위치가 고정)
+  const vb = squareBox(host, 'canvas', 0);
+  for (const mode of Object.keys(meta.anims || {})) files[`${art}_${mode}.png`] = await sheet(host, meta, defs, { mode, frames, size, vb });
+
+  const out = document.getElementById('out');
+  out.insertAdjacentHTML('beforeend', `<h2>${meta.name}</h2><div class="row" id="r-${art}"></div>`);
+  for (const [name, c] of Object.entries(files)) {
+    const url = c.toDataURL('image/png');
+    results.push({ name, png: url.split(',')[1] });
+    const wide = c.width > c.height;
+    document.getElementById(`r-${art}`).insertAdjacentHTML('beforeend',
+      `<div class="${wide ? 'sheet' : ''}" style="${wide ? 'width:100%' : ''}"><div class="chk"><img src="${url}" ${wide ? '' : `width="${Math.min(c.width, 256)}"`}></div><small>${name} · ${c.width}×${c.height}</small></div>`);
+  }
+}
+
+window.exportSheets = async () => {
+  for (const r of results) await fetch(`/api/snap/sheet__${r.name.replace('.png', '')}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ png: r.png }) });
+  return results.map(r => r.name);
+};
+window.sheetsReady = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* ── 그림(SVG) 공용 클래스 — docs/ART-SPEC.md 참고 ── */
+/* --oo: 외곽선만의 투명도 (종이 오리기처럼 외곽선 없는 스타일). 내부 선(.ln)은 --lo */
+.o   { stroke: var(--line); stroke-width: var(--lw); stroke-opacity: var(--oo, var(--lo)); stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: var(--dash, none); }
+.ln  { fill: none; stroke: var(--line); stroke-width: calc(var(--lw) * var(--li, .6)); stroke-opacity: var(--lo); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--dash, none); }
+.f-line { fill: var(--line-fill, var(--line)); } /* 눈동자·입: 칠판처럼 선이 흰색인 스타일은 따로 지정 */
+/* 요소마다 필터 (종이 오리기: 조각마다 그림자) — 스타일 카드 elementFilter */
+svg[data-efilter="cut"] .art :is(path, ellipse, circle, use, rect, polygon):not(.ln):not([fill="none"]) { filter: url(#f-cut); }
+/* 클레이: 클립 안의 그림자/하이라이트 조각은 제외 (조명이 입체를 만들므로 평면 색 보정만) */
+svg[data-efilter="clay"] .art :is(path, ellipse, circle, use, rect, polygon):not(.ln):not([fill="none"]):not([clip-path] *) { filter: url(#f-clay); }
+svg[data-efilter="clay"] .art [clip-path] { opacity: .8; } /* 몸통 위 무늬가 조명을 가리지 않게 */
+/* 클레이는 조명이 명암을 만들므로, 클립 안의 셀 그림자·하이라이트 조각(s-/s2-/h-)은 숨김 (평평한 얼룩 방지) */
+svg[data-efilter="clay"] .art [clip-path] :is([class*="s-"], [class*="h-"]) { opacity: 0; }
+/* 네온 와이어프레임 (스타일 카드 neon): 채움은 반투명, 선은 도형 자기 색(.f-역할 → --역할-light, stylelab.js가 생성).
+   외곽선 전용 복제(.o + fill=none)는 숨김 — 이미 채움 도형이 자기 색 선을 가짐. 독립 선은 .ln(+k-역할)로 그릴 것 */
+svg[data-neon] .art :is(path, ellipse, circle, use, rect, polygon)[class*="f-"]:not(.f-line):not(.ln) { fill-opacity: var(--nfo); stroke-width: calc(var(--lw) * .85); stroke-linejoin: round; stroke-linecap: round; }
+svg[data-neon] .art [class*="s-"]:not([class*="ks-"]), svg[data-neon] .art [class*="s2-"]:not([class*="ks2-"]) { fill-opacity: var(--nso); }
+svg[data-neon] .art [class*="h-"] { fill-opacity: var(--nho); }
+svg[data-neon] .art .o:not([class*="f-"]) { stroke-opacity: 0; }
+svg[data-neon] .art .tube-o { stroke: var(--tc); stroke-opacity: .9; }
+svg[data-neon] .art .tube-i { stroke: var(--page); stroke-opacity: .75; }
+.tube-o { fill: none; stroke: var(--line); stroke-opacity: var(--oo, var(--lo)); stroke-width: calc(var(--lw) * 2 + var(--tw, 18px)); stroke-linecap: round; }
+.tube-i { fill: none; stroke: var(--tc); stroke-width: var(--tw, 18px); stroke-linecap: round; }
+.strand { fill: none; stroke-width: calc(var(--lw) * .45); stroke-linecap: round; stroke-opacity: .85; }
+.soft { filter: var(--soft, none); }
+.bg-blob { fill: var(--blob); } /* transition 금지: 내보내기가 전환 중간색을 구워버림 */
+.papertex { mix-blend-mode: multiply; pointer-events: none; }
+
+/* ── 뷰어 레이아웃 ── */
+:root { --page:#fbefdc; --blob:#ffd59e; --accent:#c9553c; --ui-ink:#4a2c22; --ui-paper:#fff6e6; --line:#4a2c22; --lw:5px; --lo:1; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ui-ink); font-family: "Gowun Dodum", sans-serif; padding: 20px 16px 48px; transition: background .4s; }
+#fx { position: absolute; width: 0; height: 0; overflow: hidden; }
+.top { display: flex; justify-content: center; }
+.sign { position: relative; width: min(360px, 100%); height: 88px; }
+.sign > .bg, .sign > .bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sign h1 { position: relative; margin: 0; padding: 22px 0 0 40px; font: 400 32px "Jua", sans-serif; color: #fff3df;
+  text-shadow: 0 2px 0 #5a3420, 0 -1px 0 #5a3420, 2px 0 0 #5a3420, -2px 0 0 #5a3420; }
+main { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start; margin-top: 14px; }
+.stage { width: min(440px, 100%); }
+#stage svg { width: 100%; height: auto; display: block; cursor: pointer; }
+.hint { text-align: center; font-size: 13px; opacity: .65; margin: 4px 0 0; }
+.panel { width: min(380px, 100%); display: flex; flex-direction: column; gap: 16px; }
+.group h3 { margin: 0 0 2px 4px; font: 400 16px "Jua", sans-serif; opacity: .7; }
+.brushes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+
+.bbtn { position: relative; height: 54px; border: 0; background: none; padding: 0; cursor: pointer; font: 400 18px "Jua", sans-serif; color: #fff; transition: transform .15s; }
+.bbtn .bg { position: absolute; inset: 0; opacity: .45; transition: opacity .2s; }
+.bbtn .bg svg { width: 100%; height: 100%; }
+.bbtn .lbl { position: relative; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.bbtn:hover { transform: rotate(-2deg) scale(1.04); }
+.bbtn[aria-pressed="true"] .bg { opacity: 1; }
+.bbtn[aria-pressed="true"] { transform: scale(1.05); }
+
+.card { position: relative; padding: 28px 30px 30px; }
+.card .bg { position: absolute; inset: -10px; }
+.card .bg svg { width: 100%; height: 100%; }
+.card > :not(.bg) { position: relative; }
+.card h2 { margin: 0 0 6px; font: 400 22px "Jua", sans-serif; color: var(--accent); }
+.card p { margin: 0 0 8px; line-height: 1.55; font-size: 15px; }
+.card h4 { margin: 12px 0 4px; font: 400 15px "Jua", sans-serif; opacity: .8; }
+.card ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.plank { position: relative; width: 116px; height: 46px; border: 0; background: none; padding: 0; cursor: pointer; font: 400 15px "Jua", sans-serif; color: #fff3df;
+  text-shadow: 0 1px 0 #5a3420, 0 -1px 0 #5a3420, 1px 0 0 #5a3420, -1px 0 0 #5a3420; transition: transform .12s; }
+.plank .bg, .plank .bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plank .lbl { position: relative; }
+.plank:hover { transform: translateY(-2px) rotate(-1deg); }
+.plank:active { transform: translateY(1px); }
+
+.status { margin: 0; font-size: 13px; opacity: .8; min-height: 1.2em; }
+body.lineup-mode .kit { display: none; }
+/* display:none · visibility:hidden 금지 — 같은 id의 clipPath가 숨은 쪽에 먼저 있으면 라인업 쪽 클립이 비어 조각이 사라짐. 화면 밖으로만 보낼 것 */
+body.lineup-mode main .stage { position: absolute; left: -9999px; }
+.lineup { max-width: 1100px; margin: 28px auto 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.lineup[hidden] { display: none; }
+.lineup figure { margin: 0; text-align: center; }
+.sheet figure { border-radius: 14px; padding: 10px 10px 14px; }
+.lineup figure > div svg { width: 100%; height: auto; display: block; cursor: pointer; }
+.lineup figcaption { font: 400 17px "Jua", sans-serif; margin-top: 2px; }
+.lineup figcaption small { display: block; font: 400 12px "Gowun Dodum", sans-serif; opacity: .7; }
+
+.kit { max-width: 920px; margin: 44px auto 0; }
+.kit-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.kit-head h2 { font: 400 24px "Jua", sans-serif; margin: 0; color: var(--accent); }
+.seed { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.seed button { border: 0; background: none; color: var(--accent); font: 400 16px "Jua", sans-serif; cursor: pointer; padding: 2px 6px; }
+.kit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px 22px; margin-top: 14px; }
+.kit-item .demo { height: 110px; display: flex; align-items: center; justify-content: center; }
+.kit-item .demo > svg { width: 100%; height: 100%; }
+.kit-item code { display: block; font-size: 12px; opacity: .7; margin-top: 8px; text-align: center; word-break: break-all; }

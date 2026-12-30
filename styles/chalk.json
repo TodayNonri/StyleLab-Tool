@@ -1,0 +1,20 @@
+{
+  "id": "chalk",
+  "name": "칠판 분필",
+  "description": "짙은 초록 칠판에 분필로 그린 그림. 흰 분필 선, 가루처럼 끊기는 결, 파스텔 분필 채색, 그림자는 분필 빗금.",
+  "source": "기본 프리셋 (2026-11-27)",
+  "line": { "color": "#f3efe2", "width": 3.6, "opacity": 0.95, "fill": "#2b302d" },
+  "palette": { "hue": 0, "saturation": -8, "lightness": 4, "mix": { "color": "#ffffff", "amount": 0.1 } },
+  "shade": { "lightness": -16, "saturation": -4, "hatch": true, "hatchGap": 6, "hatchOpacity": 0.55 },
+  "shade2": { "lightness": -8 },
+  "highlight": { "lightness": 10 },
+  "filter": "chalk",
+  "paper": { "texture": 0 },
+  "background": { "page": "#2f3d36", "blob": "#3a4c43" },
+  "ui": { "accent": "#f2c76b", "ink": "#f3efe2", "paper": "#3a4c43", "motif": "paper" },
+  "rules": [
+    "선은 흰 분필, 눈동자는 칠판색으로 비워 둔 느낌",
+    "빗금(해칭)이 흰 분필로 들어감 — 그림자 면을 넓게",
+    "바탕이 어두우므로 배경 그림자는 거의 안 보임 (괜찮음)"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "gouache",
+  "name": "과슈",
+  "description": "불투명 무광 물감으로 칠한 그림책. 붓 자국으로 살짝 울퉁불퉁한 가장자리, 가장자리의 마른붓 틈, 큰 덩어리로 은은한 물감 농도 차이. 그림자는 평평한 한 단계.",
+  "source": "기본 프리셋 (2026-11-28) — 수채화·동화책 계열의 손 재료",
+  "line": { "color": "#4a3a32", "width": 2.4, "opacity": 0.8 },
+  "palette": { "hue": 0, "saturation": -6, "lightness": 1, "mix": { "color": "#fff1dc", "amount": 0.06 } },
+  "shade": { "hue": -10, "saturation": 2, "lightness": -11 },
+  "shade2": { "lightness": -8 },
+  "highlight": { "lightness": 8, "saturation": -6 },
+  "filter": "gouache",
+  "paper": { "texture": 0.3 },
+  "background": { "page": "#f3ecdf", "blob": "#e8dbc3" },
+  "ui": { "accent": "#c86a4a", "ink": "#4a3a32", "paper": "#fbf6ec", "motif": "paper" },
+  "rules": [
+    "선은 가늘고 연하게 — 색면이 주인공",
+    "그림자는 그라데이션 없이 평평한 한 단계, 색상은 따뜻한 쪽에서 보라 쪽으로 살짝 이동",
+    "하이라이트는 불투명한 밝은 물감을 '얹은' 느낌으로 작게"
+  ]
+}

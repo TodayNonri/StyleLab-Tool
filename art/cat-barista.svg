@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" role="img" aria-label="고양이 바리스타">
+  <defs>
+    <clipPath id="cb-clipBlob"><path id="cb-blob" d="M60,190 C55,95 140,48 205,60 C290,75 330,150 312,225 C298,300 230,345 160,336 C90,328 64,270 60,190 Z"/></clipPath>
+    <clipPath id="cb-clipHead"><path id="cb-head" d="M95,175 C92,140 105,115 120,105 L112,58 C111,50 118,47 124,52 L158,85 C172,82 188,82 202,85 L236,52 C242,47 249,50 248,58 L240,105 C255,115 268,140 265,175 C262,215 225,238 180,238 C135,238 98,215 95,175 Z"/></clipPath>
+    <clipPath id="cb-clipBody"><path id="cb-body" d="M118,325 C106,275 128,232 180,232 C232,232 254,275 242,325 C230,342 130,342 118,325 Z"/></clipPath>
+    <clipPath id="cb-clipApron"><path id="cb-apron" d="M138,262 Q180,256 222,262 L234,340 L126,340 Z"/></clipPath>
+  </defs>
+
+  <!-- 배경 -->
+  <g data-layer="bg">
+    <use href="#cb-blob" class="bg-blob" filter="url(#f-rough)"/>
+    <ellipse cx="180" cy="336" rx="88" ry="11" fill="#000" opacity=".12"/>
+  </g>
+
+  <g data-bone="root">
+    <g class="art">
+      <!-- 꼬리 (튜브: 바깥=선, 안쪽=털) -->
+      <g data-bone="tail">
+        <path class="tube-o" d="M222,305 C275,310 302,262 287,226 C280,209 262,206 258,219"/>
+        <path class="tube-i" style="--tc:var(--fur)" d="M222,305 C275,310 302,262 287,226 C280,209 262,206 258,219"/>
+      </g>
+
+      <!-- 몸 -->
+      <g data-bone="body">
+        <use href="#cb-body" class="f-fur"/>
+        <g clip-path="url(#cb-clipBody)">
+          <ellipse class="s-fur" cx="250" cy="300" rx="42" ry="90"/>
+          <use href="#cb-apron" class="f-apron"/>
+          <g clip-path="url(#cb-clipApron)"><ellipse class="s-apron" cx="238" cy="305" rx="30" ry="60"/></g>
+          <path class="ln" d="M162,302 Q180,314 198,302"/>
+        </g>
+        <use href="#cb-body" fill="none" class="o"/>
+        <ellipse class="f-fur o" cx="150" cy="330" rx="22" ry="11"/>
+        <ellipse class="f-fur o" cx="210" cy="330" rx="22" ry="11"/>
+        <!-- 김 -->
+        <path class="ln" data-bone="steam" d="M172,246 C166,238 178,232 172,224"/>
+        <path class="ln" data-bone="steam" data-delay=".8s" d="M181,244 C175,236 187,230 181,222"/>
+        <path class="ln" data-bone="steam" data-delay="1.6s" d="M190,246 C184,238 196,232 190,224"/>
+        <!-- 머그 + 앞발 -->
+        <path class="o" fill="none" d="M196,258 C210,256 210,274 194,272"/>
+        <path class="f-cup o" d="M162,250 L198,250 L194,279 C193,286 167,286 166,279 Z"/>
+        <ellipse class="f-fur o" cx="157" cy="272" rx="11" ry="9"/>
+        <ellipse class="f-fur o" cx="203" cy="272" rx="11" ry="9"/>
+      </g>
+
+      <!-- 머리 -->
+      <g data-bone="head">
+        <g data-bone="sprout">
+          <path class="ln" style="stroke:var(--leaf-shade);stroke-width:4px;stroke-opacity:1" d="M182,86 C180,72 183,62 188,54"/>
+          <path class="s-leaf o" d="M188,56 C196,40 214,42 216,48 C206,58 196,60 188,56Z"/>
+          <path class="f-leaf o" d="M186,64 C174,54 162,58 160,64 C170,70 180,70 186,64Z"/>
+        </g>
+        <use href="#cb-head" class="f-fur"/>
+        <g clip-path="url(#cb-clipHead)">
+          <ellipse class="f-patch" cx="232" cy="112" rx="44" ry="40"/>
+          <ellipse class="s-fur" cx="180" cy="258" rx="100" ry="42" opacity=".8"/>
+        </g>
+        <path class="f-inner" d="M123,96 L121,67 L146,88 Z"/>
+        <path class="f-inner" d="M237,96 L239,67 L214,88 Z"/>
+        <use href="#cb-head" fill="none" class="o"/>
+        <g data-bone="eyes">
+          <ellipse class="f-line" cx="150" cy="170" rx="9" ry="12"/>
+          <ellipse class="f-line" cx="210" cy="170" rx="9" ry="12"/>
+          <circle fill="#fff" cx="153.5" cy="165" r="3.6"/>
+          <circle fill="#fff" cx="213.5" cy="165" r="3.6"/>
+        </g>
+        <ellipse class="f-blush" opacity=".75" cx="130" cy="193" rx="14" ry="8"/>
+        <ellipse class="f-blush" opacity=".75" cx="230" cy="193" rx="14" ry="8"/>
+        <path class="f-line" d="M174.5,182 L185.5,182 L180,188 Z"/>
+        <path class="ln" d="M170,191 Q175,198 180,191 Q185,198 190,191"/>
+        <path class="ln" d="M108,180 L88,176 M108,188 L90,192 M252,180 L272,176 M252,188 L270,192"/>
+      </g>
+    </g>
+    <g data-layer="fx"></g>
+  </g>
+
+  <rect class="papertex" x="0" y="0" width="360" height="380" filter="url(#f-paper)" clip-path="url(#cb-clipBlob)"/>
+</svg>

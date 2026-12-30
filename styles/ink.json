@@ -1,0 +1,18 @@
+{
+  "id": "ink",
+  "name": "먹 / 수묵",
+  "description": "번지는 먹선, 회색 담채, 낙관 같은 붉은 포인트 하나.",
+  "source": "기본 프리셋",
+  "line": { "color": "#151515", "width": 4.5, "opacity": 1 },
+  "palette": { "hue": 0, "saturation": -100, "lightness": 2, "keep": ["blush"] },
+  "shade": { "lightness": -14 },
+  "filter": "ink",
+  "paper": { "texture": 0.6 },
+  "background": { "page": "#efebe2", "blob": "#dcd7cb" },
+  "ui": { "accent": "#b8322a", "ink": "#151515", "paper": "#f8f6f0", "motif": "ink" },
+  "rules": [
+    "선 굵기에 강약 (붓) — 가능하면 외곽선을 채움 도형으로 그려 끝을 가늘게",
+    "색은 먹의 농담(회색 단계)만, 붉은색은 한 곳에만",
+    "여백을 크게, 배경은 번짐 한두 덩어리로"
+  ]
+}

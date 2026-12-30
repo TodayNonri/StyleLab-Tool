@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "stylelab",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/server.mjs", "5970"],
+      "port": 5970
+    }
+  ]
+}

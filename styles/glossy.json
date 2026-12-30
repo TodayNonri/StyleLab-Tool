@@ -1,0 +1,22 @@
+{
+  "id": "glossy",
+  "name": "글로시 캐주얼",
+  "description": "모바일 캐주얼 게임풍. 검은 선 대신 면마다 자기 색을 어둡게 한 선, 세로 그라데이션, 윗면 광택과 아랫면 반사.",
+  "source": "기본 프리셋 (2026-12-29)",
+  "line": {"color": "#5b3a4a", "width": 3.8, "opacity": 1, "fill": "#3a2432", "self": {"hue": -10, "saturation": 4, "lightness": -32}},
+  "palette": {"hue": 0, "saturation": 18, "lightness": 1},
+  "shade": {"hue": -12, "saturation": 8, "lightness": -11},
+  "shade2": {"lightness": -8},
+  "highlight": {"lightness": 12},
+  "render": "gel",
+  "renderOpts": {"minSize": 8},
+  "filter": "none",
+  "paper": {"texture": 0},
+  "background": {"page": "#bfe6ff", "blob": "#8fd2ff"},
+  "ui": {"accent": "#ff7a3d", "ink": "#3b4a72", "paper": "#ffffff", "motif": "paper"},
+  "rules": [
+    "통통하고 둥근 덩어리 — 광택이 얹힐 면을 크게",
+    "선은 면보다 진한 같은 계열 색",
+    "그림자 도형은 적게 (그라데이션이 입체를 만듦)"
+  ]
+}

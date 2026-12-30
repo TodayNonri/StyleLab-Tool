@@ -1,0 +1,22 @@
+{
+  "id": "popart",
+  "name": "팝아트 코믹",
+  "description": "굵고 강약 있는 검은 선, 원색 면, 그림자 자리의 큰 망점. 60년대 인쇄 만화 느낌.",
+  "source": "기본 프리셋 (2026-12-29)",
+  "line": {"color": "#15121a", "width": 6, "opacity": 1, "brush": {"min": 0.4, "max": 1.75, "dir": 0.6, "noise": 0.2, "taper": 6}},
+  "palette": {"saturation": 38, "lightness": -3, "contrast": 1.05},
+  "shade": {"hue": -16, "saturation": 20, "lightness": -27},
+  "shade2": {"lightness": -12},
+  "highlight": {"lightness": 14},
+  "render": "tone",
+  "renderOpts": {"gap": 8, "minSize": 10},
+  "filter": "none",
+  "paper": {"texture": 0},
+  "background": {"page": "#ffd93b", "blob": "#ff5d73"},
+  "ui": {"accent": "#e4002b", "ink": "#15121a", "paper": "#fff7d6", "motif": "paper"},
+  "rules": [
+    "원색 대비를 크게: 옆 부위와 색상환에서 멀리",
+    "그림자는 도형 하나로 크게 — 망점이 아래로 갈수록 커짐",
+    "배경은 단색이나 방사선 한 가지"
+  ]
+}

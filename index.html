@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/base.css">
+<!-- 애니 프리셋 CSS는 lib/anims.js에서 생성 -->
+</head>
+<body>
+<!-- URL 파라미터: ?art=<id>&style=<id>&static=1&lineup=1|sheet=1&seed=<n>  (static=1 → 애니 정지, 셀프리뷰 스크린샷용) -->
+<div id="fx"></div>
+
+<header class="top"><div class="sign" id="sign"><div class="bg"></div><h1>Style Lab</h1></div></header>
+
+<main>
+  <section class="stage">
+    <div id="stage"></div>
+    <p class="hint">그림을 누르면 반응 연출</p>
+  </section>
+  <aside class="panel">
+    <div class="group"><h3>그림</h3><div class="brushes" id="artBtns"></div></div>
+    <div class="group"><h3>스타일</h3><div class="brushes" id="styleBtns"></div></div>
+    <div class="card" id="info">
+      <div class="bg"></div>
+      <h2 id="sName"></h2>
+      <p id="sDesc"></p>
+      <h4>스타일 규칙</h4><ul id="sRules"></ul>
+      <h4 id="ckHead">캐릭터 체크리스트</h4><ul id="checklist"></ul>
+    </div>
+    <div class="actions">
+      <button class="plank" id="bMode"><span class="bg"></span><span class="lbl" id="modeLbl">대기 애니</span></button>
+      <button class="plank" id="bAnim"><span class="bg"></span><span class="lbl" id="animLbl">애니 정지</span></button>
+      <button class="plank" id="bLineup"><span class="bg"></span><span class="lbl">전체 보기</span></button>
+      <button class="plank" id="bUi" onclick="location.href='ui/themes.html'"><span class="bg"></span><span class="lbl">UI 테마</span></button>
+      <button class="plank" id="bSheet"><span class="bg"></span><span class="lbl">스타일 비교</span></button>
+      <button class="plank" id="bGodot"><span class="bg"></span><span class="lbl">Godot로 보내기</span></button>
+      <button class="plank" id="bSvg"><span class="bg"></span><span class="lbl">SVG 내보내기</span></button>
+      <button class="plank" id="bPng"><span class="bg"></span><span class="lbl">PNG 저장</span></button>
+    </div>
+    <p class="status" id="status"></p>
+  </aside>
+</main>
+
+<!-- 라인업: ?lineup=1 — 모든 그림을 현재 스타일·모드로 한 화면에 -->
+<section class="lineup" id="lineup" hidden></section>
+<!-- 스타일 비교: ?sheet=1 — 지금 그림을 모든 스타일로. 누르면 그 스타일로 이동 -->
+<section class="lineup sheet" id="sheet" hidden></section>
+
+<section class="kit">
+  <div class="kit-head">
+    <h2>UI 키트</h2>
+    <div class="seed">시드 <button id="seedPrev" aria-label="이전 시드">◀</button><b id="seedVal"></b><button id="seedNext" aria-label="다음 시드">▶</button>
+      <span style="opacity:.65">같은 시드 = 항상 같은 모양</span></div>
+  </div>
+  <div class="kit-grid" id="kit"></div>
+</section>
+
+<script type="module" src="lib/viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "id": "pixel",
+  "name": "도트 (픽셀아트)",
+  "description": "16비트 게임풍 도트. 굵은 도트 외곽선, 색이 딱딱 끊기는 음영. 움직여도 격자에 맞춰 다시 찍힌다.",
+  "source": "기본 프리셋 (2026-12-29)",
+  "line": {"color": "#2b2440", "width": 5.6, "opacity": 1, "inner": 0.76},
+  "palette": {"hue": 0, "saturation": 14, "lightness": -1, "contrast": 1.08},
+  "shade": {"hue": -14, "saturation": 6, "lightness": -15},
+  "shade2": {"hue": -10, "lightness": -10},
+  "highlight": {"lightness": 11},
+  "filter": "pixel",
+  "paper": {"texture": 0},
+  "background": {"page": "#a9d3dc", "blob": "#86bccb"},
+  "ui": {"accent": "#d1495b", "ink": "#2b2440", "paper": "#eef6f2", "motif": "paper"},
+  "rules": [
+    "한 도트 = 4px. 이보다 얇은 디테일은 사라지므로 큰 덩어리로",
+    "눈은 타원·원으로 그릴 것 (격자에 맞춘 네모로 자동 변환됨)",
+    "그림자는 색상을 파랑/보라 쪽으로 돌려 한 단계씩"
+  ],
+  "crisp": true,
+  "shape": {"eyeGrid": 4}
+}

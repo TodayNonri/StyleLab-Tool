@@ -1,0 +1,22 @@
+{
+  "id": "crayon",
+  "name": "크레용",
+  "description": "아이가 크레용으로 꾹꾹 눌러 칠한 그림. 도형마다 왕복하며 칠한 굵은 획 2겹(방향 다름) — 겹친 곳은 진하고 틈으로 종이가 보임. 굵고 흔들리는 선.",
+  "source": "기본 프리셋 (2026-11-28) — v2: 노이즈 마스크 대신 도형별 칠하기 획 생성",
+  "line": { "color": "#3b2a22", "width": 5, "opacity": 0.9 },
+  "palette": { "hue": 0, "saturation": 14, "lightness": -3 },
+  "shade": { "hue": -6, "saturation": 4, "lightness": -10 },
+  "shade2": { "lightness": -8 },
+  "highlight": { "lightness": 10, "saturation": -10 },
+  "render": "scribble",
+  "renderOpts": { "row": 5, "width": 3.8, "amp": 14, "baseOpacity": 0.25, "minSize": 13 },
+  "filter": "crayon",
+  "paper": { "texture": 0 },
+  "background": { "page": "#fbf8f1", "blob": "#f4ead6" },
+  "ui": { "accent": "#e0563c", "ink": "#3b2a22", "paper": "#fffdf7", "motif": "paper" },
+  "rules": [
+    "면은 칠하기 획으로 자동 생성 — 작은 조각(지름 13 미만)은 꾹 눌러 칠한 단색",
+    "선은 굵고 흔들리게 (필터가 처리)",
+    "색은 밝고 진하게"
+  ]
+}
